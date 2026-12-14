@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeterScope · 900 MHz field instrument</title>
+<meta name="description" content="MeterScope turns a Heltec V4 or XIAO ESP32S3 + Wio-SX1262 into a 900 MHz troubleshooting instrument for smart meter field techs and engineers.">
+<meta name="theme-color" content="#0b1433">
+<link rel="icon" href="img/logo.svg">
+<meta property="og:image" content="img/spectrum-laptop.png">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.0.1/dist/web/install-button.js?module"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#0f1a40;--panel:#121f4c;--line:#22336e;--ink:#e8edff;--dim:#93a2d6;--y:#f7e463;--t:#4fc1c6;--b:#3b4fd8;--r:#e8452c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--t)}
+.w{max-width:1200px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.08}
+h1{font-size:clamp(42px,7vw,72px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+p{color:var(--dim);margin:.5em 0}
+.mono{font-family:"Red Hat Mono",monospace}
+header.top{position:sticky;top:0;z-index:10;background:rgba(11,20,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px "Red Hat Display",sans-serif;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px}
+.nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.nav .links a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px}
+.nav .links a:hover{color:var(--ink)}
+.hero{padding:56px 0 40px;background:radial-gradient(1200px 500px at 75% 0%,rgba(59,79,216,.35),transparent 70%)}
+.hero-grid{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.badge{font:500 13px "Red Hat Mono",monospace;padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--dim)}
+.badge.v{background:var(--y);color:#0b1433;border-color:var(--y);font-weight:700}
+.lead{font-size:19px;color:#c3ccf0;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font:700 16px "Red Hat Text",sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.y{background:var(--y);color:#0b1433;border-color:var(--y)}
+.btn:hover{border-color:var(--t)}
+.shotbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.shotbox img{display:block;width:100%;height:auto}
+.hero-shots{position:relative}
+.hero-shots .phone{position:absolute;right:-8px;bottom:-30px;width:28%;border-radius:22px;border:6px solid #1b2a63;box-shadow:0 20px 50px rgba(0,0,0,.6);overflow:hidden}
+.hero-shots .phone img{display:block;width:100%}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card p{margin:.4em 0 0;font-size:15.5px}
+.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gallery figure{flex:none;width:min(86%,720px);margin:0;scroll-snap-align:start}
+.gallery figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+.gallery figcaption{font-size:15px;color:var(--dim);margin-top:8px}
+.gnav{display:flex;gap:10px;margin-top:10px}
+.install{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.install .card{display:flex;flex-direction:column;gap:6px}
+.install .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+esp-web-install-button button[slot=activate]{background:var(--y);color:#0b1433;border:0;border-radius:12px;font:700 16px "Red Hat Text",sans-serif;min-height:48px;padding:0 20px;cursor:pointer}
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.steps li{list-style:none;counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 58px;position:relative;color:var(--ink);font-size:15.5px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--b);display:grid;place-items:center;font:700 15px "Red Hat Display",sans-serif}
+.split{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--dim);font-weight:600}td.m{font-family:"Red Hat Mono",monospace}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);font-size:14px}
+#ver{font-family:"Red Hat Mono",monospace}
+@media(max-width:640px){.nav .links{display:none}.hero-shots .phone{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w nav">
+  <a class="brand" href="#"><img src="img/logo.svg" alt="">MeterScope</a>
+  <nav class="links"><a href="#features">Features</a><a href="#screens">Screens</a><a href="#install">Install</a><a href="#laptop">Laptop</a><a href="#updates">Updates</a><a href="https://github.com/hardwaremack-prog/MeterScope">GitHub</a></nav>
+</div></header>
+
+<div class="hero"><div class="w hero-grid">
+  <div>
+    <img src="img/logo.svg" alt="MeterScope logo" width="84" height="84" style="margin-bottom:18px">
+    <h1>MeterScope</h1>
+    <div class="badges"><span class="badge v" id="ver">v1.1.0</span><span class="badge">Heltec V4</span><span class="badge">XIAO ESP32S3 + Wio-SX1262</span><span class="badge">902–928 MHz</span></div>
+    <p class="lead">A pocket 900 MHz instrument for smart meter field techs and engineers. Sweep the band, time a meter's bursts, prove a link both ways and GPS-tag every reading, on your phone or a laptop.</p>
+    <div class="cta">
+      <a class="btn y" href="dashboard.html">Try it live</a>
+      <a class="btn" href="#install">Install on a board</a>
+      <a class="btn" href="https://github.com/hardwaremack-prog/MeterScope">View on GitHub</a>
+    </div>
+    <p class="note" style="margin-top:12px">The live demo runs with simulated readings until a board is connected.</p>
+  </div>
+  <div class="hero-shots">
+    <div class="shotbox"><img src="img/spectrum-laptop.png" alt="MeterScope spectrum and waterfall on a laptop" loading="eager"></div>
+    <div class="phone"><img src="img/phone-spectrum.png" alt="MeterScope on a phone"></div>
+  </div>
+</div></div>
+
+<section id="features"><div class="w">
+  <h2>Built for working a problem meter</h2>
+  <p style="max-width:60ch">Built on the radio engine behind TidyOS Pro's Band Watch and Test Signal, with finer measurements, more tools and a proper instrument display.</p>
+  <div class="grid" style="margin-top:22px" id="feat"></div>
+</div></section>
+
+<section id="screens"><div class="w">
+  <h2>Screens</h2>
+  <div class="gallery" id="gal"></div>
+  <div class="gnav"><button class="btn" id="gp" aria-label="Previous screen">←</button><button class="btn" id="gn" aria-label="Next screen">→</button></div>
+</div></section>
+
+<section id="install"><div class="w">
+  <h2>Install</h2>
+  <p>Plug the board into a computer with a USB-C data cable and press Install in Chrome or Edge. If the board isn't found, hold PRG / BOOT while plugging it in.</p>
+  <div class="install" style="margin-top:20px">
+    <div class="card"><h3>Heltec WiFi LoRa 32 V4</h3>
+      <p>The full instrument: SX1262 with the V4's front end (LNA on receive, about 20 dBm out), built-in OLED, battery gauge, GNSS header and microSD.</p>
+      <div class="row"><esp-web-install-button manifest="manifest-v4.json"><button slot="activate">Install on Heltec V4</button></esp-web-install-button>
+      <a class="btn" href="firmware/meterscope-v4.bin" download>Download .bin</a></div></div>
+    <div class="card"><h3>Seeed XIAO ESP32S3 + Wio-SX1262</h3>
+      <p>Tiny and cheap. Optional SSD1306 OLED on D4/D5 and a GPS module on D6/D7. Two buttons: the Wio's user button and BOOT.</p>
+      <div class="row"><esp-web-install-button manifest="manifest-xiao.json"><button slot="activate">Install on XIAO S3</button></esp-web-install-button>
+      <a class="btn" href="firmware/meterscope-xiao.bin" download>Download .bin</a></div></div>
+  </div>
+  <p class="note" style="margin-top:14px">The .bin files are the whole flash image (write at address 0x0). Releases and source: <a href="https://github.com/hardwaremack-prog/MeterScope/releases">github.com/hardwaremack-prog/MeterScope/releases</a></p>
+  <h3 style="margin:34px 0 14px">Then</h3>
+  <ol class="steps">
+    <li>Join the Wi-Fi <b>MeterScope-XXXX</b>, password <b>meterscope</b>. The dashboard opens by itself, or go to <b class="mono">10.1.1.250</b>.</li>
+    <li>It sweeps the band straight away. The OLED shows the same: short press for next or action, long press to open or go back.</li>
+    <li>For a link test, set one unit to <b>Link reply</b> and the other to <b>Link test</b>, same frequency, SF and bandwidth.</li>
+    <li>Press <b>Mark here</b> at each meter, then download the survey as CSV for Excel.</li>
+  </ol>
+</div></section>
+
+<section id="laptop"><div class="w split">
+  <div>
+    <h2>Bigger screen, deeper data</h2>
+    <p>On a laptop the dashboard turns into a lab layout: taller traces, a 400-sweep waterfall, and the channel tables beside the plot. Save the traces as CSV or the spectrum as an image for a report.</p>
+    <p><b style="color:var(--ink)">No Wi-Fi needed:</b> open the <a href="dashboard.html">dashboard</a> in Chrome or Edge, plug the board into the laptop, press <b style="color:var(--ink)">Connect USB</b> and pick its port. Everything runs down the cable.</p>
+    <div class="cta"><a class="btn y" href="dashboard.html">Open the dashboard</a></div>
+  </div>
+  <div class="shotbox"><img src="img/link-test.png" alt="Two-way link test with verdict" loading="lazy"></div>
+</div></section>
+
+<section id="updates"><div class="w split">
+  <div>
+    <h2>Updates from GitHub</h2>
+    <p>Settings → Updates shows the installed version and checks this repo for a newer one. Press <b style="color:var(--ink)">Update from GitHub</b>:</p>
+    <ul style="color:var(--dim)">
+      <li>If the board has joined a Wi-Fi network with internet, it downloads the update itself.</li>
+      <li>Otherwise your browser fetches it and streams it to the board over Wi-Fi or the USB cable.</li>
+      <li>Every update is MD5-checked before it's used. If anything goes wrong, the board keeps the version it had.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3>Latest release</h3><span class="badge v" id="ver2">v1.1.0</span></div>
+    <p id="notes" style="white-space:pre-line;font-size:15px"></p>
+    <a class="btn" href="https://github.com/hardwaremack-prog/MeterScope/blob/main/CHANGELOG.md" style="margin-top:8px">Full changelog</a>
+  </div>
+</div></section>
+
+<section id="wiring"><div class="w">
+  <h2>Wiring</h2>
+  <div class="grid">
+    <div class="card"><h3>Heltec V4</h3><div class="scroll"><table><tr><th>Part</th><th>Pins</th></tr>
+      <tr><td>GNSS (L76K)</td><td class="m">V4 GNSS header</td></tr><tr><td>microSD CS / MISO</td><td class="m">GPIO 4 / 6</td></tr><tr><td>microSD CLK / MOSI</td><td class="m">GPIO 47 / 48</td></tr><tr><td>Battery</td><td class="m">JST, 1-cell LiPo</td></tr></table></div></div>
+    <div class="card"><h3>XIAO ESP32S3 + Wio-SX1262</h3><div class="scroll"><table><tr><th>Part</th><th>Pins</th></tr>
+      <tr><td>OLED SDA / SCL</td><td class="m">D4 / D5</td></tr><tr><td>GPS TX → XIAO</td><td class="m">D7 (GPIO 44)</td></tr><tr><td>GPS RX ← XIAO</td><td class="m">D6 (GPIO 43)</td></tr><tr><td>Radio</td><td class="m">Wio-SX1262 B2B</td></tr></table></div></div>
+  </div>
+  <p class="note" style="margin-top:20px">Link and Beacon send short LoRa test packets at up to 20 dBm in the 902–928 MHz ISM band (FCC Part 15.247). AMI networks are critical infrastructure: use low power and short sessions, and stay off channels you can see are busy.</p>
+</div></section>
+
+<footer><div class="w" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/logo.svg" alt="" width="28" height="28"><span>MeterScope <span id="ver3" class="mono">v1.1.0</span></span><span style="margin-left:auto"><a href="https://github.com/hardwaremack-prog/MeterScope">github.com/hardwaremack-prog/MeterScope</a></span></div></footer>
+
+<script>
+{
+const FEAT=[
+ ['#3b4fd8','Spectrum + waterfall','All 129 channels, 902.2–927.8 MHz, every 0.4 s: average, max hold, min hold, live trace, noise floor, occupancy and a colour waterfall.'],
+ ['#4fc1c6','Zoom','0.4–6 MHz with 25 kHz steps and a narrow filter: a lower floor, the real shape of one transmitter, its occupied width and power.'],
+ ['#f7e463','Listen','One channel at full speed. Every burst timed: bursts per minute, duty cycle, gaps and a burst-length histogram.'],
+ ['#e8452c','Two-way link test','Two units ping each other: RSSI and SNR up and down, loss, round trip, fade margin, and a plain-English verdict.'],
+ ['#4fc1c6','GPS site survey','Mark here saves the position with the meter number and whatever is being measured. Auto-log, a coloured map, CSV for Excel.'],
+ ['#3b4fd8','Calculators + reference','Link budget, Fresnel zone, path loss, coax loss, EIRP, airtime, plus field playbooks and a 900 MHz band map.'],
+ ['#f7e463','OLED + buttons','Works without a phone: a full menu on the board screen that follows whatever the dashboard starts.'],
+ ['#e8452c','Phone or laptop','Its own hotspot at 10.1.1.250, or the USB cable on a laptop in Chrome / Edge.'],
+];
+document.getElementById('feat').innerHTML=FEAT.map(([c,t,d])=>`<div class="card"><div class="ico" style="background:${c}22;border:1px solid ${c}66"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 14h3l2-4 2 4h2l2-10 2 10h3" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const GAL=[['spectrum-laptop.png','Spectrum and waterfall in the laptop layout, with the busiest channels and signals heard beside it.'],['zoom.png','Zoom: narrow filter, occupied bandwidth and channel power of one transmitter.'],['listen.png','Listen: every burst on one channel, timed.'],['link-test.png','Link test: both directions, fade margin and a verdict.'],['survey.png','Survey: GPS-tagged readings at each meter, coloured on a map.'],['calculators.png','RF calculators.']];
+const g=document.getElementById('gal');g.innerHTML=GAL.map(([f,c])=>`<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const go=d=>{const w=g.querySelector('figure').offsetWidth+16;g.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('gp').onclick=()=>go(-1);document.getElementById('gn').onclick=()=>go(1);
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});g.tabIndex=0;
+fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{['ver','ver2','ver3'].forEach(i=>document.getElementById(i).textContent='v'+v.version);document.getElementById('notes').textContent=(v.notes||'').replace(/^- /gm,'• ')}).catch(()=>{});
+}
+</script>
+</body>
+</html>

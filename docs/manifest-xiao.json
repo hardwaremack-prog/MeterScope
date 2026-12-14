@@ -1,0 +1,6 @@
+{
+  "name": "MeterScope for Seeed XIAO ESP32S3 + Wio-SX1262",
+  "version": "1.1.0",
+  "new_install_prompt_erase": true,
+  "builds": [ { "chipFamily": "ESP32-S3", "parts": [ { "path": "firmware/meterscope-xiao.bin", "offset": 0 } ] } ]
+}

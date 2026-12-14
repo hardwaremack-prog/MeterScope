@@ -1,0 +1,20 @@
+{
+  "name": "MeterScope",
+  "version": "1.1.0",
+  "date": "2026-12-14",
+  "notes": "- New logo, on the dashboard, the OLED start screen and the installer site.\n- Version number shown in the dashboard header and on the OLED.\n- Update from GitHub: Settings \u2192 Updates checks this repo for a newer release and installs it. The board downloads it itself when it has joined a network with internet; otherwise the browser fetches it and streams it to the board over Wi-Fi or the USB cable. Every update is MD5-checked before it is used.\n- Laptop mode: Connect USB (Chrome / Edge Web Serial), big-screen lab layout with a 400-sweep waterfall, Save CSV and Save image on the spectrum, survey CSV over USB.",
+  "files": {
+    "v4": {
+      "app": "firmware/meterscope-v4-app.bin",
+      "full": "firmware/meterscope-v4.bin",
+      "md5": "294c7cd0fc2a073c7d92d4d527fcd5bd",
+      "size": 1171600
+    },
+    "xiao": {
+      "app": "firmware/meterscope-xiao-app.bin",
+      "full": "firmware/meterscope-xiao.bin",
+      "md5": "7fc262424f400d4f10f99e71514ebce1",
+      "size": 1154528
+    }
+  }
+}

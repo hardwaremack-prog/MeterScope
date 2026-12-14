@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MeterScope</title>
+<meta name="claude:search" content="MeterScope is a 900 MHz field instrument dashboard for smart meter technicians and engineers, served by a Heltec V4 or XIAO ESP32S3 radio board. It shows a live 902-928 MHz spectrum and waterfall, single-channel burst analysis, two-way link testing, GPS-tagged site surveys, RF calculators and an AMI troubleshooting reference. It looks like a dark navy spectrum analyzer with weather-map colours.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#0b1433">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTYyNDVhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGIxNDMzIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idHIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0ZmMxYzYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2Y3ZTQ2MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4NDUyYyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzQiIHI9IjIwIi8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzNCIgcj0iMjIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I0ZmQ4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTQuNSAyMS41QTIyLjUgMjIuNSAwIDAgMSA0OS41IDIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRmYzFjNiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjM0IiByPSIyMCIgZmlsbD0iIzA4MTAzMCIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSI+CiAgICA8cGF0aCBkPSJNMTAgNDBoMjJ2LTVoLTIyeiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTExIDQ0aDdsMy00IDMgNGg0bDQtMjAgNCAyMGg0bDMtNiAzIDZoOHYxNEgxMXoiIGZpbGw9IiNmN2U0NjMiIG9wYWNpdHk9Ii4xNiIvPgogICAgPHBhdGggZD0iTTExIDQ0aDdsMy00IDMgNGg0bDQtMjAgNCAyMGg0bDMtNiAzIDZoOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3RyKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjIyLjUiIHI9IjIuNCIgZmlsbD0iI2U4NDUyYyIvPgogIDxwYXRoIGQ9Ik0yNiA5LjVsNi00IDYgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjdlNDYzIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#0f1a40;--panel:#121f4c;--line:#22336e;--ink:#e8edff;--dim:#93a2d6;--faint:#5e6ea8;
+--c1:#3b4fd8;--c2:#4fc1c6;--c3:#f7e463;--c4:#e8452c;--ok:#4fc1c6;--warn:#f7e463;--bad:#e8452c;
+--disp:"Red Hat Display",system-ui,-apple-system,"Segoe UI",sans-serif;--txt:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Red Hat Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 var(--txt);overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom,0px)}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.1}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:.4em 0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+small,.dim{color:var(--dim)}
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:rgba(11,20,51,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{display:flex;align-items:center;gap:14px;min-height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px;flex:none}.logo small{font:500 12px var(--mono);color:var(--dim);margin-left:2px;align-self:flex-end;padding-bottom:4px}
+.chips{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:13px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.tx{background:var(--c4);box-shadow:0 0 8px var(--c4)}.dot.demo{background:var(--c3)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px 9px;color:var(--dim);font-weight:600;font-size:15px;min-height:44px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--c3)}
+/* views */
+main{padding-block:20px 48px}
+section.view{display:none}section.view.on{display:block}
+.head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.head p{flex:1 1 320px;color:var(--dim);margin:0}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font:500 clamp(24px,3vw,30px)/1.1 var(--mono);letter-spacing:-.02em}
+.kpi b i{font-style:normal;font-size:.55em;color:var(--dim);margin-left:3px}
+.kpi span{font-size:13px;color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.scope{position:relative;background:#081030;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.scope canvas{display:block;width:100%}
+.readout{position:absolute;left:52px;top:8px;font:13px/1.35 var(--mono);color:var(--ink);background:rgba(8,16,48,.8);padding:6px 9px;border-radius:8px;pointer-events:none}
+.legend.out{position:static;background:none;padding:6px 2px 0}.legend{position:absolute;right:12px;top:10px;display:flex;gap:10px;font-size:12px;color:var(--dim);background:rgba(8,16,48,.8);padding:5px 9px;border-radius:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--c2)}
+.btn.go{background:var(--c3);color:#0b1433;border-color:var(--c3)}
+.btn.stop{background:var(--c4);color:#fff;border-color:var(--c4)}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:0 12px;min-height:38px;border-radius:9px;color:var(--dim);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--c1);color:#fff}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--dim)}
+label.f input,label.f select{min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:100%}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.bars{display:grid;gap:7px}
+.brow{display:grid;grid-template-columns:76px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:14px}
+.brow .t{height:12px;background:var(--bg2);border-radius:6px;overflow:hidden}
+.brow .t i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.brow .v{text-align:right;font-family:var(--mono);font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid rgba(34,51,110,.6);font-family:var(--mono);font-size:13px;white-space:nowrap}
+td.l{font-family:var(--txt);white-space:normal}
+.verdict{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.verdict b{font-family:var(--disp);font-size:22px}
+.verdict .lamp{width:16px;height:16px;border-radius:50%;flex:none}
+.gauge{display:grid;gap:4px}
+.gauge .scale{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--c4),var(--c3) 35%,var(--c2) 65%,var(--c1));}
+.gauge .needle{position:absolute;top:-4px;width:4px;height:24px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--bg);transform:translateX(-2px);transition:left .4s}
+.gauge .ticks{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--faint)}
+.big{font:500 clamp(40px,7vw,64px)/1 var(--mono);letter-spacing:-.03em}
+.big i{font-style:normal;font-size:.35em;color:var(--dim);margin-left:6px}
+.note{font-size:13px;color:var(--dim)}
+.calc{display:grid;gap:12px;align-content:start}.calc .form{align-items:start}
+.calc output{display:block;font:500 20px/1.3 var(--mono);color:var(--c3)}
+.ref h3{margin:18px 0 8px}
+.ref ol,.ref ul{margin:6px 0;padding-left:20px}.ref li{margin:4px 0}
+.bandmap{position:relative;height:auto}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--c3);color:#0b1433;font-weight:700;padding:10px 18px;border-radius:12px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.banner{background:var(--c3);color:#0b1433;font-size:14px;font-weight:600;padding:8px 0;text-align:center}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:var(--dim)}
+.hero{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.chips .hide-s{display:none}.bar{flex-wrap:wrap;padding-block:6px}.logo small{display:none}.brow{grid-template-columns:64px minmax(0,1fr) 52px}}
+@media(min-width:1400px){.wrap{max-width:1760px}.lab-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,1fr);gap:14px;align-items:start}.lab-split .cols{grid-template-columns:1fr}}
+#bUsb.on{background:var(--c2);color:#0b1433;border-color:var(--c2)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demoBanner" class="banner pad" hidden>Demo mode: these readings are simulated. Join the board's Wi-Fi and open http://10.1.1.250, or plug it into this laptop and press Connect USB.</div>
+<header class="pad">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16245a"/><stop offset="1" stop-color="#0b1433"/></linearGradient>
+    <linearGradient id="tr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fc1c6"/><stop offset=".55" stop-color="#f7e463"/><stop offset="1" stop-color="#e8452c"/></linearGradient>
+    <clipPath id="c"><circle cx="32" cy="34" r="20"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <circle cx="32" cy="34" r="22.5" fill="none" stroke="#3b4fd8" stroke-width="3"/>
+  <path d="M14.5 21.5A22.5 22.5 0 0 1 49.5 21.5" fill="none" stroke="#4fc1c6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="34" r="20" fill="#081030"/>
+  <g clip-path="url(#c)">
+    <path d="M10 40h22v-5h-22z" fill="none"/>
+    <path d="M11 44h7l3-4 3 4h4l4-20 4 20h4l3-6 3 6h8v14H11z" fill="url(#tr)" opacity=".22"/>
+    <path d="M11 44h7l3-4 3 4h4l4-20 4 20h4l3-6 3 6h8" fill="none" stroke="url(#tr)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <circle cx="32" cy="22.5" r="2.4" fill="#e8452c"/>
+  <path d="M26 9.5l6-4 6 4" fill="none" stroke="#f7e463" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+        MeterScope<small id="verTag">v–</small>
+      </div>
+      <div class="chips">
+        <span class="chip"><span id="dLive" class="dot"></span><span id="tLive">connecting</span></span>
+        <span class="chip"><span id="dMode" class="dot"></span><span id="tMode">radio off</span></span>
+        <button class="chip" id="bUpd" hidden style="background:var(--c3);color:#0b1433;border-color:var(--c3);font-weight:700">Update ready</button>
+        <button class="chip" id="bUsb" hidden title="Drive a MeterScope over its USB cable (Chrome or Edge)">Connect USB</button>
+        <span class="chip hide-s" id="cGps">GPS –</span>
+        <span class="chip hide-s" id="cBatt">–</span>
+      </div>
+    </div>
+    <nav id="nav" role="tablist"></nav>
+  </div>
+</header>
+
+<main class="pad"><div class="wrap">
+
+<!-- ============ SPECTRUM ============ -->
+<section class="view" id="v-spectrum">
+  <div class="head"><h2 id="specTitle">902–928 MHz, live</h2><p>Every 200 kHz channel of the ISM band, swept continuously. Tap the trace to read a frequency, then zoom or listen there.</p></div>
+  <div class="grid kpis" style="margin-bottom:14px">
+    <div class="kpi"><span>Noise floor</span><b class="num" id="kNf">–<i>dBm</i></b></div>
+    <div class="kpi"><span>Strongest</span><b class="num" id="kPk">–<i>dBm</i></b><span class="num" id="kPkF">–</span></div>
+    <div class="kpi"><span>Band occupancy</span><b class="num" id="kOcc">–<i>%</i></b></div>
+    <div class="kpi"><span>Sweep</span><b class="num" id="kSw">–<i>ms</i></b><span class="num" id="kRbw">RBW –</span></div>
+  </div>
+  <div class="lab-split"><div>
+  <div class="scope"><canvas id="cvSpec" height="300"></canvas><div class="readout num" id="roSpec">tap the trace</div></div>
+  <div class="legend out"><span><i style="background:var(--c3)"></i>average</span><span><i style="background:var(--c4)"></i>max hold</span><span><i style="background:var(--c2)"></i>live</span><span><i style="background:var(--faint)"></i>min</span><span><i style="background:rgba(247,228,99,.6)"></i>busy threshold</span></div>
+  <div class="scope" style="margin-top:8px"><canvas id="cvWf" height="160"></canvas></div>
+  <div class="row" style="margin:12px 0 22px">
+    <button class="btn go" id="bSweep">Sweep the band</button>
+    <button class="btn" data-act="reset">Reset holds</button>
+    <button class="btn" id="bZoomHere">Zoom here</button>
+    <button class="btn" id="bListenHere">Listen here</button>
+    <button class="btn" id="bExpCsv">Save CSV</button>
+    <button class="btn" id="bExpPng">Save image</button>
+    <span class="seg" id="segOverlay"><button aria-pressed="true" data-o="1">Band overlay</button><button aria-pressed="false" data-o="0">Off</button></span>
+  </div>
+  </div>
+  <div class="cols">
+    <div class="card"><h3>Busiest channels</h3><p class="note">Share of samples above noise + threshold since the last reset.</p><div class="bars" id="busyBars"></div></div>
+    <div class="card"><h3>Signals heard</h3><p class="note">Bursts that rose above the threshold, newest first.</p><div class="scroll"><table><thead><tr><th>Freq MHz</th><th>Peak</th><th>Above floor</th><th>Width</th><th>Ago</th></tr></thead><tbody id="hitRows"></tbody></table></div></div>
+  </div></div>
+</section>
+
+<!-- ============ ZOOM ============ -->
+<section class="view" id="v-zoom">
+  <div class="head"><h2>Zoom</h2><p>A narrow span with fine steps and a narrow receiver filter: lower noise floor, the true shape of one transmitter, and its occupied bandwidth.</p></div>
+  <div class="form card" style="margin-bottom:14px">
+    <label class="f">Center MHz<input id="zC" type="number" step="0.025" min="902" max="928" inputmode="decimal"></label>
+    <label class="f">Span MHz<select id="zS"><option>0.4</option><option>1</option><option>2</option><option>4</option><option>6</option></select></label>
+    <label class="f">Step<select id="zSt"><option value="25">25 kHz</option><option value="50">50 kHz</option><option value="100">100 kHz</option></select></label>
+    <div class="row" style="align-self:end"><button class="btn go" id="bZoom">Run zoom</button><button class="btn" id="bZoomPk">Center on peak</button></div>
+  </div>
+  <div class="grid kpis" style="margin-bottom:14px">
+    <div class="kpi"><span>Strongest (averaged)</span><b class="num" id="zPk">–<i>dBm</i></b><span class="num" id="zPkF">–</span></div>
+    <div class="kpi"><span>Floor (narrow filter)</span><b class="num" id="zNf">–<i>dBm</i></b></div>
+    <div class="kpi"><span>Occupied width (−10 dB)</span><b class="num" id="zObw">–<i>kHz</i></b></div>
+    <div class="kpi"><span>Channel power</span><b class="num" id="zCp">–<i>dBm</i></b></div>
+  </div>
+  <div class="scope"><canvas id="cvZoom" height="300"></canvas><div class="readout num" id="roZoom">tap the trace</div></div>
+  <div class="scope" style="margin-top:8px"><canvas id="cvZwf" height="150"></canvas></div>
+</section>
+
+<!-- ============ LISTEN ============ -->
+<section class="view" id="v-listen">
+  <div class="head"><h2>Listen</h2><p>Parks the receiver on one frequency and times every burst: how often a meter or router talks, how long, and how busy the channel is.</p></div>
+  <div class="form card" style="margin-bottom:14px">
+    <label class="f">Frequency MHz<input id="lF" type="number" step="0.025" min="902" max="928" inputmode="decimal"></label>
+    <label class="f">Receiver width<select id="lBw"><option value="58">58 kHz</option><option value="117">117 kHz</option><option value="234">234 kHz</option><option value="467">467 kHz</option></select></label>
+    <div class="row" style="align-self:end"><button class="btn go" id="bListen">Listen</button><button class="btn" data-act="reset">Reset counts</button></div>
+  </div>
+  <div class="split">
+    <div>
+      <div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><span class="dim">Now</span><div class="big" id="lNow">–<i>dBm</i></div></div><div style="text-align:right"><span class="dim">Floor</span><div class="num" style="font-size:22px" id="lNoise">–</div><span class="dim">Peak burst</span><div class="num" style="font-size:22px" id="lPeak">–</div></div></div></div>
+      <div class="scope"><canvas id="cvTrace" height="220"></canvas><div class="readout num">last 2 seconds, 5 ms per column</div></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="grid kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="kpi"><span>Bursts</span><b class="num" id="lB">–</b></div>
+        <div class="kpi"><span>Per minute</span><b class="num" id="lBpm">–</b></div>
+        <div class="kpi"><span>Duty cycle</span><b class="num" id="lDuty">–<i>%</i></b></div>
+        <div class="kpi"><span>Avg gap</span><b class="num" id="lGap">–<i>s</i></b></div>
+      </div>
+      <div class="card"><h3>Burst lengths</h3><div class="bars" id="histBars" style="margin-top:10px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINK ============ -->
+<section class="view" id="v-link">
+  <div class="head"><h2>Link test</h2><p>Two MeterScopes ping each other with LoRa: signal and SNR in both directions, packet loss and fade margin. Put one at the meter, one at the router, collector or a neighbouring meter.</p></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="row" style="margin-bottom:12px"><span class="seg" id="segRole"><button aria-pressed="true" data-r="link">This end pings</button><button aria-pressed="false" data-r="reply">This end replies</button></span><span class="note">Both ends need the same frequency, SF and bandwidth.</span></div>
+    <div class="form">
+      <label class="f">Frequency MHz<input id="kF" type="number" step="0.1" min="902" max="928" inputmode="decimal"></label>
+      <label class="f">Spreading factor<select id="kSf"><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+      <label class="f">Bandwidth<select id="kBw"><option value="125">125 kHz</option><option value="250">250 kHz</option><option value="500">500 kHz</option></select></label>
+      <label class="f">Power dBm<input id="kTx" type="number" step="1" inputmode="numeric"></label>
+      <label class="f">Every ms<input id="kPing" type="number" step="100" min="200" inputmode="numeric"></label>
+      <div class="row" style="align-self:end"><button class="btn go" id="bLink">Start</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <p class="note" id="linkInfo" style="margin-top:10px"></p>
+  </div>
+  <div class="verdict" id="verdict" style="margin-bottom:14px"><span class="lamp" style="background:var(--faint)"></span><div><b>Waiting</b><div class="dim">Start a test, with the far unit set to reply.</div></div></div>
+  <div class="cols" style="margin-bottom:14px">
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Up: this end → far end</h3><span class="tag num" id="uS">SNR –</span></div><div class="big" id="uR">–<i>dBm</i></div><div class="gauge"><div class="scale"><span class="needle" id="uN" style="left:0"></span></div><div class="ticks"><span>sens.</span><span>+10</span><span>+20</span><span>+30</span><span>+40 dB</span></div></div><p class="note num" id="uX"></p></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Down: far end → this end</h3><span class="tag num" id="dS">SNR –</span></div><div class="big" id="dR">–<i>dBm</i></div><div class="gauge"><div class="scale"><span class="needle" id="dN" style="left:0"></span></div><div class="ticks"><span>sens.</span><span>+10</span><span>+20</span><span>+30</span><span>+40 dB</span></div></div><p class="note num" id="dX"></p></div>
+  </div>
+  <div class="grid kpis" style="margin-bottom:14px">
+    <div class="kpi"><span>Pings</span><b class="num" id="kSent">–</b></div>
+    <div class="kpi"><span>Packet loss</span><b class="num" id="kLoss">–<i>%</i></b></div>
+    <div class="kpi"><span>Round trip</span><b class="num" id="kRtt">–<i>ms</i></b></div>
+    <div class="kpi"><span>Far unit</span><b class="num" id="kPeer">–</b></div>
+  </div>
+  <div class="scope"><canvas id="cvLink" height="220"></canvas><div class="legend"><span><i style="background:var(--c3)"></i>up</span><span><i style="background:var(--c2)"></i>down</span><span><i style="background:var(--c4)"></i>lost</span></div></div>
+</section>
+
+<!-- ============ BEACON / COUNT ============ -->
+<section class="view" id="v-packets">
+  <div class="head"><h2>Beacon &amp; count</h2><p>One-way test packets. Beacon sends them; Count hears them and works out loss. To hear TidyOS Pro's Test Signal, set SF 7 and the same bandwidth.</p></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="row" style="margin-bottom:12px"><span class="seg" id="segPk"><button aria-pressed="true" data-p="count">Count (receive)</button><button aria-pressed="false" data-p="beacon">Beacon (send)</button></span></div>
+    <div class="form">
+      <label class="f">Frequency MHz<input id="pF" type="number" step="0.1" min="902" max="928" inputmode="decimal"></label>
+      <label class="f">Spreading factor<select id="pSf"><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+      <label class="f">Bandwidth<select id="pBw"><option value="125">125 kHz</option><option value="250">250 kHz</option><option value="500">500 kHz</option></select></label>
+      <label class="f" id="pPatL">Pattern<select id="pPat"><option value="0">Fixed</option><option value="1">Hop the band</option><option value="2">Step up</option><option value="3">Up and down</option></select></label>
+      <div class="row" style="align-self:end"><button class="btn go" id="bPk">Start</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+  </div>
+  <div class="grid kpis" style="margin-bottom:14px" id="pkKpis"></div>
+  <div class="scope"><canvas id="cvPk" height="200"></canvas></div>
+</section>
+
+<!-- ============ SURVEY ============ -->
+<section class="view" id="v-survey">
+  <div class="head"><h2>Site survey</h2><p>Each mark saves the GPS position with whatever the radio is measuring right now: noise floor and peak while sweeping, both directions while link testing, burst rate while listening. Opens in Excel.</p></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="form">
+      <label class="f">Meter / site<input id="sLabel" placeholder="e.g. meter number" autocomplete="off"></label>
+      <label class="f">Note<input id="sNote" placeholder="e.g. basement, steel can" autocomplete="off"></label>
+      <label class="f">Auto-log<select id="sAuto"><option value="0">Off</option><option value="10">Every 10 s</option><option value="30">Every 30 s</option><option value="60">Every minute</option><option value="300">Every 5 min</option></select></label>
+      <div class="row" style="align-self:end"><button class="btn go" id="bMark">Mark here</button></div>
+    </div>
+  </div>
+  <div class="split">
+    <div class="scope"><canvas id="cvMap" height="360"></canvas><div class="legend" id="mapLegend"></div></div>
+    <div class="card" style="align-self:start">
+      <h3>Colour the map by</h3>
+      <div class="seg" id="segMetric" style="margin:10px 0"><button aria-pressed="true" data-m="nf">Noise floor</button><button aria-pressed="false" data-m="pk">Peak</button><button aria-pressed="false" data-m="up">Link up</button><button aria-pressed="false" data-m="dn">Link down</button></div>
+      <p class="note" id="mapInfo"></p>
+      <div class="row" style="margin-top:12px"><a class="btn" id="aCsv" href="/survey.csv" download>Download CSV</a><button class="btn" id="bClear">New survey</button></div>
+      <p class="note">New survey keeps the old log on the board, renamed with the date.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="scroll"><table><thead><tr><th>#</th><th>Time</th><th>Meter / site</th><th>Mode</th><th>Floor</th><th>Peak</th><th>Up</th><th>Down</th><th>Loss</th><th>GPS</th><th></th></tr></thead><tbody id="ptRows"></tbody></table></div></div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="view" id="v-tools">
+  <div class="head"><h2>RF calculators</h2><p>The sums a field engineer does on the back of a work order, done properly. Every field updates live.</p></div>
+  <div class="cols" id="calcs"></div>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<section class="view" id="v-ref">
+  <div class="head"><h2>900 MHz field reference</h2><p>Who else lives in 902–928 MHz, what the numbers mean, and how to work a problem meter with this instrument.</p></div>
+  <div class="scope" style="margin-bottom:14px"><canvas id="cvBand" height="230"></canvas></div>
+  <div class="cols ref" id="refCards"></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="view" id="v-settings">
+  <div class="head"><h2>Settings</h2><p>Calibration makes every reading in the app more accurate. Settings are saved on the board.</p></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Calibration</h3>
+      <p class="note">Feed a known level (signal generator, or a reference unit at a known distance) and enter what it should read. MeterScope works out the offset.</p>
+      <div class="form" style="margin:10px 0">
+        <label class="f">Known level dBm<input id="cKnown" type="number" step="0.5" inputmode="decimal" placeholder="-60"></label>
+        <label class="f">MeterScope reads<input id="cRead" type="number" step="0.5" inputmode="decimal" placeholder="peak now"></label>
+        <div class="row" style="align-self:end"><button class="btn" id="bCalUse">Use peak</button><button class="btn go" id="bCal">Calibrate</button></div>
+      </div>
+      <div class="form">
+        <label class="f">Offset dB<input data-k="cal" type="number" step="0.1" inputmode="decimal"></label>
+        <label class="f">Attenuator dB<input data-k="att" type="number" step="1" inputmode="decimal"></label>
+        <label class="f">Cable loss dB<input data-k="cable" type="number" step="0.1" inputmode="decimal"></label>
+        <label class="f">Antenna gain dBi<input data-k="ant" type="number" step="0.5" inputmode="decimal"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Measurement</h3>
+      <div class="form" style="margin-top:10px">
+        <label class="f">Busy threshold dB<input data-k="thr" type="number" step="1" inputmode="decimal"></label>
+        <label class="f">Dwell per point µs<input data-k="dwell" type="number" step="250" inputmode="numeric"></label>
+        <label class="f">Video averaging<select data-k="avg"><option value="1">Off</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
+      </div>
+      <p class="note">Longer dwell catches more short bursts and steadies the floor, at the cost of a slower sweep.</p>
+      <h3 style="margin-top:16px">Job</h3>
+      <div class="form" style="margin-top:10px">
+        <label class="f">Tech name / ID<input data-k="tech" autocomplete="off"></label>
+        <label class="f">Work order / area<input data-k="site" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Wi-Fi</h3>
+      <div class="form" style="margin-top:10px">
+        <label class="f">Hotspot name<input data-k="ap" autocomplete="off"></label>
+        <label class="f">Hotspot password<input data-k="appass" autocomplete="off" placeholder="8+ characters"></label>
+        <label class="f">Also join network<input data-k="sta" autocomplete="off" placeholder="optional"></label>
+        <label class="f">Its password<input data-k="stapass" type="password" autocomplete="off"></label>
+      </div>
+      <p class="note">Wi-Fi changes take effect after a restart. The hotspot is always at 10.1.1.250 (or meterscope.local).</p>
+      <label class="f" style="margin-top:10px">Screen brightness<input data-k="contrast" type="range" min="1" max="255" style="min-height:44px;padding:0"></label>
+    </div>
+    <div class="card">
+      <h3>Updates</h3>
+      <div class="row" style="justify-content:space-between;margin:8px 0 4px"><div><span class="dim">Installed</span><div class="num" style="font-size:26px" id="uCur">–</div></div><div style="text-align:right"><span class="dim">On GitHub</span><div class="num" style="font-size:26px" id="uNew">–</div></div></div>
+      <div class="gauge" id="uBarW" hidden><div class="scale" style="background:var(--bg2)"><span id="uBar" style="position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));width:0"></span></div></div>
+      <p class="note" id="uMsg">Checks github.com/hardwaremack-prog/MeterScope for a newer release.</p>
+      <div class="row"><button class="btn" id="bChk">Check GitHub</button><button class="btn go" id="bInst" hidden>Update from GitHub</button><a class="btn" href="https://github.com/hardwaremack-prog/MeterScope/releases" target="_blank" rel="noopener">Releases</a></div>
+      <p class="note" id="uNotes" style="white-space:pre-line"></p>
+    </div>
+    <div class="card">
+      <h3>Device</h3>
+      <div class="scroll"><table><tbody id="devRows"></tbody></table></div>
+      <div class="row" style="margin-top:12px">
+        <label class="btn" style="position:relative;overflow:hidden">Update firmware<input id="fOta" type="file" accept=".bin" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+        <button class="btn" id="bReboot">Restart</button>
+      </div>
+      <p class="note" id="otaMsg">Pick the meterscope-…-app.bin file from the releases.</p>
+    </div>
+  </div>
+</section>
+
+</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=(v,d=1)=>v==null||isNaN(v)?'–':(+v).toFixed(d);
+const C={bg:'#081030',grid:'rgba(80,100,180,.22)',gridT:'#6b7bb5',ink:'#e8edff',c1:'#3b4fd8',c2:'#4fc1c6',c3:'#f7e463',c4:'#e8452c',faint:'#5e6ea8'};
+let DEMO=false, S=null, live=false;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)};
+
+// ---------- tabs
+const TABS=[['spectrum','Spectrum'],['zoom','Zoom'],['listen','Listen'],['link','Link test'],['packets','Beacon / Count'],['survey','Survey'],['tools','Calculators'],['ref','Reference'],['settings','Settings']];
+let tab='spectrum';
+$('#nav').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="false">${n}</button>`).join('');
+function show(k){tab=k;$$('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+k));
+  try{localStorage.setItem('ms-tab',k)}catch(e){}
+  if(location.hash!=='#'+k) history.replaceState(null,'','#'+k);
+  if(k==='spectrum'&&S&&S.mode!=='sweep'&&['off','zoom','listen'].includes(S.mode)) setMode('sweep');
+  if(k==='zoom'&&S&&S.mode!=='zoom'&&['off','sweep','listen'].includes(S.mode)) setMode('zoom');
+  if(k==='listen'&&S&&['off','sweep','zoom'].includes(S.mode)) setMode('listen');
+  if(k==='survey') loadSurvey();
+  if(k==='settings') fillSettings();
+  requestAnimationFrame(()=>drawAll(true));
+}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)&&k!==tab)show(k)});
+
+// ---------- API (live board, or the demo)
+// ---------- USB (Web Serial): a laptop drives the board over its cable. One request per line: "MS GET /api/spec?wf=3".
+const USB={port:null,writer:null,buf:'',waiters:[],chain:Promise.resolve(),
+  async connect(){
+    const port=await navigator.serial.requestPort();
+    await port.open({baudRate:115200,bufferSize:262144});
+    this.port=port;this.writer=port.writable.getWriter();this.buf='';this.waiters=[];this.read();
+  },
+  async read(){
+    const dec=new TextDecoder();const rd=this.port.readable.getReader();this.reader=rd;
+    try{for(;;){const {value,done}=await rd.read();if(done)break;this.buf+=dec.decode(value,{stream:true});let i;
+      while((i=this.buf.indexOf('\n'))>=0){const line=this.buf.slice(0,i).replace(/\r$/,'');this.buf=this.buf.slice(i+1);
+        if(line.startsWith('MS{')){const w=this.waiters.shift();if(w){clearTimeout(w.t);try{w.res(JSON.parse(line.slice(2)))}catch(e){w.rej(e)}}}}
+      if(this.buf.length>2e6)this.buf=''}}catch(e){}
+    this.lost();
+  },
+  lost(){if(!this.port)return;try{this.port.close()}catch(e){}this.port=null;this.waiters.forEach(w=>w.rej(new Error('usb closed')));this.waiters=[];usbUi();toast('USB disconnected');live=false;if(!onBoard)startDemo()},
+  async disconnect(){const p=this.port;this.port=null;try{await this.reader?.cancel();this.writer?.releaseLock();await p?.close()}catch(e){}usbUi();live=false;if(!onBoard){startDemo();pollStatus()}},
+  req(method,path){
+    const run=()=>new Promise((res,rej)=>{const w={res,rej};w.t=setTimeout(()=>{const k=this.waiters.indexOf(w);if(k>=0)this.waiters.splice(k,1);this.buf='';rej(new Error('usb timeout'))},4000);
+      this.waiters.push(w);this.writer.write(new TextEncoder().encode(`MS ${method} ${path}\n`)).catch(rej)});
+    const p=this.chain.then(run);this.chain=p.catch(()=>{});return p;
+  }};
+let onBoard=false;
+function usbUi(){const b=$('#bUsb');b.classList.toggle('on',!!USB.port);b.textContent=USB.port?'USB connected':'Connect USB'}
+if('serial' in navigator){$('#bUsb').hidden=false;$('#bUsb').onclick=async()=>{
+  if(USB.port){await USB.disconnect();return}
+  try{await USB.connect();DEMO=false;$('#demoBanner').hidden=true;live=false;usbUi();wfRows=[];wfSeq=0;hitSeq=0;tSeq=0;await pollStatus();toast('Connected to '+(S?.board||'MeterScope')+' over USB');show(tab)}
+  catch(e){if(USB.port)await USB.disconnect();toast('No MeterScope on that port')}}}
+
+async function api(path,opt){
+  if(USB.port){let p=path;if(opt&&opt.body)p+=(p.includes('?')?'&':'?')+opt.body;return USB.req(opt&&opt.method||'GET',p)}
+  if(DEMO) return Demo.api(path,opt);
+  const r=await fetch(path,Object.assign({cache:'no-store'},opt||{}));
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+const post=(path,data)=>api(path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data||{}).toString()});
+async function setMode(m){await post('/api/mode',{m});if(S)S.mode=m;paintStatus();}
+async function setRf(obj){await post('/api/set',obj);if(S)Object.assign(S.rf,obj);}
+$$('[data-act=reset]').forEach(b=>b.onclick=async()=>{await post('/api/reset');specHist.clear();toast('Reset')});
+
+// ---------- big screens (laptops): taller plots and a much deeper waterfall
+let WF_KEEP=96;
+function sizeFor(){const big=innerWidth>=1400,mid=innerWidth>=900;const H={cvSpec:big?460:mid?340:300,cvWf:big?380:mid?220:160,cvZoom:big?460:mid?340:300,cvZwf:big?300:150,cvTrace:big?340:220,cvLink:big?320:220,cvMap:big?560:360,cvPk:big?280:200};
+  for(const[k,v]of Object.entries(H)){const c=document.getElementById(k);if(c)c.dataset.h=v}WF_KEEP=big?400:mid?200:96}
+sizeFor();addEventListener('resize',sizeFor);
+// ---------- canvas helpers
+function fit(cv){const r=devicePixelRatio||1,w=cv.clientWidth;if(!cv.dataset.h)cv.dataset.h=cv.getAttribute('height');const h=+cv.dataset.h;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.height=h+'px'}const x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);return [x,w,h]}
+const STOPS=[[0,[11,20,51]],[.18,[59,79,216]],[.45,[79,193,198]],[.72,[247,228,99]],[1,[232,69,44]]];
+const LUT=[...Array(256)].map((_,i)=>{const t=i/255;let a=STOPS[0],b=STOPS[1];for(let k=1;k<STOPS.length;k++){if(t<=STOPS[k][0]){a=STOPS[k-1];b=STOPS[k];break}}const u=(t-a[0])/(b[0]-a[0]||1);return a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*u))});
+
+// spectrum plot: traces of tenths-dBm arrays
+function drawSpec(cv,d,cursor,overlay){
+  const [x,w,h]=fit(cv);x.fillStyle=C.bg;x.fillRect(0,0,w,h);
+  if(!d||!d.n){x.fillStyle=C.faint;x.font='14px sans-serif';x.fillText('waiting for the first sweep…',16,h/2);return null}
+  const L=44,R=10,T=34,B=24,pw=w-L-R,ph=h-T-B;
+  const nf=d.nf,lo=Math.floor((nf-10)/10)*10,hi=Math.max(lo+50,Math.ceil((Math.max(d.bp,nf+30)+6)/10)*10);
+  const fx=i=>L+i/(d.n-1)*pw, fy=v=>T+ph-(v/10-lo)/(hi-lo)*ph, fyd=v=>T+ph-(v-lo)/(hi-lo)*ph;
+  const fmin=d.f0,fmax=d.f0+d.step*(d.n-1);
+  if(overlay){ for(const b of BANDS){if(b.hi<fmin||b.lo>fmax)continue;const a=L+(Math.max(b.lo,fmin)-fmin)/(fmax-fmin)*pw,z=L+(Math.min(b.hi,fmax)-fmin)/(fmax-fmin)*pw;x.fillStyle=b.col;x.globalAlpha=.10;x.fillRect(a,T,Math.max(2,z-a),ph);x.globalAlpha=.9;x.fillRect(a,T+ph-3,Math.max(2,z-a),3);x.globalAlpha=1;if(z-a>40){x.fillStyle=C.gridT;x.font='11px sans-serif';x.fillText(b.short,a+3,T+12)}}}
+  x.strokeStyle=C.grid;x.lineWidth=1;x.fillStyle=C.gridT;x.font='11px "Red Hat Mono",monospace';
+  for(let v=lo;v<=hi;v+=10){const y=fyd(v);x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(v,6,y+4)}
+  const span=fmax-fmin, st=[0.05,0.1,0.2,0.25,0.5,1,2,5,10].find(s=>s/span*pw>=56)||10;
+  for(let f=Math.ceil(fmin/st)*st;f<=fmax+1e-6;f+=st){const X=L+(f-fmin)/span*pw;x.beginPath();x.moveTo(X,T);x.lineTo(X,T+ph);x.stroke();{const tx=f.toFixed(st<.1?2:st<1?(st===.25?2:1):0);x.fillText(tx,X-x.measureText(tx).width/2,h-7)}}
+  // threshold
+  const thr=nf+(S?.rf?.thr??10);x.setLineDash([4,5]);x.strokeStyle='rgba(247,228,99,.45)';x.beginPath();x.moveTo(L,fyd(thr));x.lineTo(w-R,fyd(thr));x.stroke();x.setLineDash([]);
+  // filled average
+  const g=x.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,'rgba(247,228,99,.45)');g.addColorStop(.6,'rgba(79,193,198,.18)');g.addColorStop(1,'rgba(59,79,216,.05)');
+  x.beginPath();x.moveTo(fx(0),T+ph);d.avg.forEach((v,i)=>x.lineTo(fx(i),Math.max(T,fy(v))));x.lineTo(fx(d.n-1),T+ph);x.closePath();x.fillStyle=g;x.fill();
+  const line=(arr,col,wd,dash)=>{x.beginPath();arr.forEach((v,i)=>{const y=Math.min(T+ph,Math.max(T,fy(v)));i?x.lineTo(fx(i),y):x.moveTo(fx(i),y)});x.strokeStyle=col;x.lineWidth=wd;x.setLineDash(dash||[]);x.stroke();x.setLineDash([])};
+  if(d.mn)line(d.mn,C.faint,1,[2,3]);
+  if(d.cur)line(d.cur,'rgba(79,193,198,.85)',1);
+  if(d.mx)line(d.mx,C.c4,1.3);
+  line(d.avg,C.c3,2);
+  // peak marker
+  const px=fx(d.bpi),py=fyd(d.bp);x.fillStyle=C.c4;x.beginPath();x.moveTo(px,py-12);x.lineTo(px-6,py-22);x.lineTo(px+6,py-22);x.closePath();x.fill();
+  if(cursor!=null){const i=Math.max(0,Math.min(d.n-1,cursor));const X=fx(i);x.strokeStyle='#fff';x.lineWidth=1;x.beginPath();x.moveTo(X,T);x.lineTo(X,T+ph);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(X,Math.max(T,fy(d.avg[i])),4,0,7);x.fill()}
+  if(d.ovl){x.fillStyle=C.c4;x.font='bold 12px sans-serif';x.fillText('OVERLOAD: add an attenuator',L+8,T+ph-10)}
+  return {L,pw,n:d.n};
+}
+function drawWf(cv,rows,n){
+  const [x,w,h]=fit(cv);x.fillStyle=C.bg;x.fillRect(0,0,w,h);
+  if(!rows.length||!n)return;
+  const L=44,R=10,pw=w-L-R,nf=S&&specD?specD.nf:-115;
+  const img=x.createImageData(Math.max(1,Math.round(pw)),1);
+  const off=document.createElement('canvas');off.width=img.width;off.height=rows.length;const ox=off.getContext('2d');
+  rows.forEach((r,ri)=>{for(let px=0;px<img.width;px++){const i=Math.min(n-1,Math.floor(px/img.width*n));const v=r[i];let t=(v-(nf-3))/40;t=Math.max(0,Math.min(1,t));const c=LUT[Math.round(t*255)];const o=px*4;img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255}ox.putImageData(img,0,rows.length-1-ri)});
+  x.imageSmoothingEnabled=false;x.drawImage(off,0,0,off.width,off.height,L,0,pw,h*Math.min(1,rows.length/24));
+  x.fillStyle=C.gridT;x.font='11px "Red Hat Mono",monospace';x.fillText('now',8,12);x.fillText((rows.length)+' sw',4,h-6);
+}
+function tapIndex(cv,ev,geo){if(!geo)return null;const r=cv.getBoundingClientRect();const X=(ev.clientX-r.left);return Math.round((X-geo.L)/geo.pw*(geo.n-1))}
+
+// ---------- band overlay / reference data
+const BANDS=[
+ {lo:902.3,hi:914.9,col:'#3b4fd8',short:'LoRaWAN up',name:'LoRaWAN US915 uplinks (64 × 125 kHz + 8 × 500 kHz)'},
+ {lo:923.3,hi:927.5,col:'#3b4fd8',short:'LoRaWAN down',name:'LoRaWAN US915 downlinks (8 × 500 kHz)'},
+ {lo:906.775,hi:906.975,col:'#4fc1c6',short:'Mesht.',name:'Meshtastic US default (LongFast, 906.875 MHz)'},
+ {lo:908.3,hi:908.55,col:'#f7e463',short:'Z-Wave',name:'Z-Wave US (908.42 MHz)'},
+ {lo:915.9,hi:916.1,col:'#f7e463',short:'Z-W',name:'Z-Wave Long Range / 916 MHz channel'},
+];
+const REFBANDS=[
+ ['Whole ISM band (Part 15)',902,928,'#22336e'],['Amateur 33 cm (secondary)',902,928,'#3b4fd8'],
+ ['Wi-SUN FAN / AMI mesh, 200 kHz plan',902.2,927.8,'#4fc1c6'],['LoRaWAN US915 uplink',902.3,914.9,'#3b4fd8'],['LoRaWAN US915 downlink',923.3,927.5,'#3b4fd8'],
+ ['UHF RFID readers (hopping)',902.75,927.25,'#e8452c'],['Meshtastic US default',906.8,906.95,'#f7e463'],['Z-Wave US',908.3,908.55,'#f7e463'],['Z-Wave / 916 MHz',915.9,916.1,'#f7e463'],
+];
+
+// ---------- status
+function paintStatus(){
+  if(!S)return;
+  const m=S.mode, tx=['link','beacon','reply'].includes(m);
+  $('#dMode').className='dot '+(m==='off'?'':tx?'tx':'on');
+  $('#tMode').textContent={off:'radio off',sweep:'sweeping',zoom:'zoom',listen:'listening',link:'link test',reply:'link reply',beacon:'beacon TX',count:'counting'}[m]||m;
+  const g=S.gps; $('#cGps').textContent=!g.present?'no GPS':g.fix?`GPS ${g.sats} sats`:'GPS searching';
+  $('#cBatt').textContent=S.batt>=0?`${S.batt}% · ${f1(S.battV,2)} V`:'USB power';
+  $('#bSweep').textContent=m==='sweep'?'Sweeping':'Sweep the band';
+  $('#bZoom').textContent=m==='zoom'?'Apply':'Run zoom';
+  $('#bListen').textContent=m==='listen'?'Apply':'Listen';
+  const role=$('#segRole [aria-pressed=true]').dataset.r;
+  const lb=$('#bLink'); if(m===role){lb.textContent='Stop';lb.className='btn stop'}else{lb.textContent='Start';lb.className='btn go'}
+  const pr=$('#segPk [aria-pressed=true]').dataset.p;
+  const pb=$('#bPk'); if(m===pr){pb.textContent='Stop';pb.className='btn stop'}else{pb.textContent='Start';pb.className='btn go'}
+}
+async function pollStatus(){
+  try{S=await api('/api/status');if(!USB.port&&!DEMO)onBoard=true;if(!live){live=true;firstFill()}updPaint();if(!window._chk){window._chk=1;checkUpdates(true)}$('#dLive').className='dot '+(DEMO?'demo':'on');$('#tLive').textContent=DEMO?'demo':(USB.port?'USB · ':'')+S.board+' '+S.id;paintStatus();if(tab==='settings')paintDev();}
+  catch(e){if(!live&&!DEMO&&!USB.port){startDemo();return pollStatus()}$('#dLive').className='dot';$('#tLive').textContent='no connection'}
+}
+function startDemo(){DEMO=true;$('#demoBanner').hidden=false}
+function firstFill(){
+  const r=S.rf;
+  $('#zC').value=r.zc;$('#zS').value=String(+r.zs);$('#zSt').value=r.zstep;
+  $('#lF').value=r.lf;$('#lBw').value=[58,117,234,467].reduce((a,b)=>Math.abs(b-r.lbw)<Math.abs(a-r.lbw)?b:a);
+  for(const p of ['k','p']){$('#'+p+'F').value=r.lora;$('#'+p+'Sf').value=r.sf;$('#'+p+'Bw').value=r.bw}
+  $('#kTx').value=r.tx;$('#kTx').min=r.txmin;$('#kTx').max=r.txmax;$('#kPing').value=r.ping;$('#pPat').value=r.pat;
+  $('#sAuto').value=[0,10,30,60,300].includes(S.dev.auto)?S.dev.auto:0;
+  if(!DEMO&&S.epoch===0) post('/api/time',{epoch:Math.floor(Date.now()/1000)}).catch(()=>{});
+  if(['link','reply'].includes(S.mode)) pressSeg('#segRole',S.mode,'r');
+  if(['beacon','count'].includes(S.mode)) pressSeg('#segPk',S.mode,'p');
+  linkInfo();
+}
+function pressSeg(sel,val,key){$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===val))}
+
+// ---------- spectrum / zoom
+let specD=null, wfSeq=0, hitSeq=0, wfRows=[], hits=[], cursorS=null, cursorZ=null, geoS=null, geoZ=null, overlay=true;
+const specHist={clear(){wfRows=[];hits=[];wfSeq=0}};
+let lastSpecKey='';
+async function pollSpec(){
+  const d=await api(`/api/spec?wf=${wfSeq}&hits=${hitSeq}`);
+  const key=d.n+'|'+d.f0+'|'+d.step; if(key!==lastSpecKey){wfRows=[];lastSpecKey=key;cursorS=cursorZ=null}
+  specD=d; wfSeq=d.wfSeq; hitSeq=d.hitSeq;
+  for(const r of d.wf) wfRows.unshift(r); if(wfRows.length>WF_KEEP) wfRows.length=WF_KEEP;
+  for(const h of d.hits) hits.unshift(h); if(hits.length>60) hits.length=60;
+  paintSpec();
+}
+function paintSpec(){
+  const d=specD; if(!d)return;
+  const zoom=d.mode==='zoom'||(d.step<0.19);
+  if(!zoom){
+    $('#kNf').innerHTML=`${f1(d.nf)}<i>dBm</i>`;$('#kPk').innerHTML=`${f1(d.bp)}<i>dBm</i>`;$('#kPkF').textContent=(d.f0+d.step*d.bpi).toFixed(2)+' MHz';
+    $('#kOcc').innerHTML=`${f1(d.occ)}<i>%</i>`;$('#kSw').innerHTML=`${d.sweepMs}<i>ms</i>`;$('#kRbw').textContent=`RBW ${Math.round(d.rbw)} kHz · ${d.sweeps} sweeps`;
+    if(tab==='spectrum'){geoS=drawSpec($('#cvSpec'),d,cursorS,overlay);drawWf($('#cvWf'),wfRows,d.n);readout('#roSpec',d,cursorS)}
+    // busiest channels
+    const top=d.busy.map((b,i)=>[b,i]).sort((a,b)=>b[0]-a[0]).slice(0,8);const mx=Math.max(1,top[0]?.[0]||1);
+    $('#busyBars').innerHTML=top.filter(t=>t[0]>0).map(([b,i])=>`<div class="brow"><span class="num">${(d.f0+d.step*i).toFixed(1)}</span><span class="t"><i style="width:${b/mx*100}%"></i></span><span class="v">${(b/10).toFixed(1)}%</span></div>`).join('')||'<p class="note">Nothing busy yet.</p>';
+    $('#hitRows').innerHTML=hits.slice(0,14).map(h=>`<tr><td>${(+h[0]).toFixed(1)}</td><td>${h[2]}</td><td>+${h[2]-h[3]} dB</td><td>${h[1]*200} kHz</td><td>${ago(h)}</td></tr>`).join('')||'<tr><td class="l" colspan="5">No bursts over the threshold yet.</td></tr>';
+  } else {
+    $('#zPk').innerHTML=`${f1(Math.max(...d.avg)/10)}<i>dBm</i>`;$('#zPkF').textContent=(d.f0+d.step*d.avg.indexOf(Math.max(...d.avg))).toFixed(3)+' MHz · burst max '+f1(d.bp,0);$('#zNf').innerHTML=`${f1(d.nf)}<i>dBm</i>`;
+    // occupied bandwidth (-10 dB from peak on the averaged trace) and channel power over that width
+    const a=d.avg.map(v=>v/10);let pk=0;a.forEach((v,i)=>{if(v>a[pk])pk=i});let lo=pk,hi=pk;while(lo>0&&a[lo-1]>a[pk]-10)lo--;while(hi<a.length-1&&a[hi+1]>a[pk]-10)hi++;
+    const obw=(hi-lo+1)*d.step*1000;$('#zObw').innerHTML=`${Math.round(obw)}<i>kHz</i>`;
+    let mw=0;for(let i=lo;i<=hi;i++)mw+=10**(a[i]/10);const cp=10*Math.log10(mw*(d.step*1000)/d.rbw);$('#zCp').innerHTML=`${f1(cp)}<i>dBm</i>`;
+    if(tab==='zoom'){geoZ=drawSpec($('#cvZoom'),d,cursorZ,false);drawWf($('#cvZwf'),wfRows,d.n);readout('#roZoom',d,cursorZ)}
+  }
+  $('#specTitle').textContent='902–928 MHz, live';
+}
+function ago(h){const s=h[5];return s<60?s+' s':s<3600?Math.round(s/60)+' min':Math.round(s/3600)+' h'}
+function readout(sel,d,i){if(i==null){$(sel).textContent='tap the trace';return}i=Math.max(0,Math.min(d.n-1,i));$(sel).innerHTML=`${(d.f0+d.step*i).toFixed(3)} MHz<br>avg ${f1(d.avg[i]/10)} · max ${f1(d.mx[i]/10)} dBm<br>busy ${(d.busy[i]/10).toFixed(1)}%`}
+$('#cvSpec').onclick=e=>{cursorS=tapIndex($('#cvSpec'),e,geoS);paintSpec()};
+$('#cvZoom').onclick=e=>{cursorZ=tapIndex($('#cvZoom'),e,geoZ);paintSpec()};
+$('#segOverlay').onclick=e=>{const b=e.target.closest('button');if(!b)return;overlay=b.dataset.o==='1';pressSeg('#segOverlay',b.dataset.o,'o');paintSpec()};
+const curF=()=>specD?(specD.f0+specD.step*(cursorS??specD.bpi)):915;
+$('#bSweep').onclick=()=>setMode('sweep');
+function saveFile(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`};
+$('#bExpCsv').onclick=()=>{const d=specD;if(!d)return;const rows=['freq_mhz,avg_dbm,max_hold_dbm,min_hold_dbm,live_dbm,busy_pct'];
+  for(let i=0;i<d.n;i++)rows.push([(d.f0+d.step*i).toFixed(3),d.avg[i]/10,d.mx[i]/10,d.mn[i]/10,d.cur[i]/10,d.busy[i]/10].join(','));
+  rows.push('','noise_floor_dbm,'+f1(d.nf),'occupancy_pct,'+f1(d.occ),'rbw_khz,'+Math.round(d.rbw),'sweeps,'+d.sweeps,'board,'+(S?.board||''),'unit,'+(S?.id||''));
+  saveFile(`MeterScope-spectrum-${stamp()}.csv`,new Blob([rows.join('\n')],{type:'text/csv'}))};
+$('#bExpPng').onclick=()=>{const a=$('#cvSpec'),b=$('#cvWf');const c=document.createElement('canvas');c.width=a.width;c.height=a.height+b.height+8;const x=c.getContext('2d');x.fillStyle='#0b1433';x.fillRect(0,0,c.width,c.height);x.drawImage(a,0,0);x.drawImage(b,0,a.height+8);
+  c.toBlob(bl=>saveFile(`MeterScope-spectrum-${stamp()}.png`,bl))};
+$('#bZoomHere').onclick=async()=>{const f=+curF().toFixed(3);$('#zC').value=f;await setRf({zc:f});show('zoom');await setMode('zoom');toast('Zoom on '+f.toFixed(3)+' MHz')};
+$('#bListenHere').onclick=async()=>{const f=+curF().toFixed(3);$('#lF').value=f;await setRf({lf:f});show('listen');await setMode('listen')};
+$('#bZoom').onclick=async()=>{await setRf({zc:+$('#zC').value,zs:+$('#zS').value,zstep:+$('#zSt').value});await setMode('zoom')};
+$('#bZoomPk').onclick=async()=>{if(!specD)return;const f=+(specD.f0+specD.step*specD.avg.indexOf(Math.max(...specD.avg))).toFixed(3);$('#zC').value=f;await setRf({zc:f});if(S.mode!=='zoom')await setMode('zoom')};
+
+// ---------- listen
+let LD=null, tSeq=0, trace=[];
+async function pollListen(){
+  const d=await api('/api/listen?t='+tSeq);LD=d;tSeq=d.tSeq;trace.push(...d.trace);if(trace.length>400)trace=trace.slice(-400);
+  $('#lNow').innerHTML=`${f1(d.now,0)}<i>dBm</i>`;$('#lNoise').textContent=f1(d.noise)+' dBm';$('#lPeak').textContent=d.bursts?f1(d.peak)+' dBm':'–';
+  const mins=d.elapsed/60000;$('#lB').textContent=d.bursts;$('#lBpm').textContent=mins>0.05?(d.bursts/mins).toFixed(1):'–';
+  $('#lDuty').innerHTML=`${d.elapsed?(100*d.busyMs/d.elapsed).toFixed(2):'–'}<i>%</i>`;$('#lGap').innerHTML=`${d.gapAvg?(d.gapAvg/1000).toFixed(1):'–'}<i>s</i>`;
+  const names=['<2 ms','2–5','5–10','10–20','20–50','50–100','100–250','250+'];const mx=Math.max(1,...d.hist);
+  $('#histBars').innerHTML=d.hist.map((h,i)=>`<div class="brow"><span class="num">${names[i]}</span><span class="t"><i style="width:${h/mx*100}%"></i></span><span class="v">${h}</span></div>`).join('');
+  drawTrace();
+}
+function drawTrace(){
+  const cv=$('#cvTrace');const [x,w,h]=fit(cv);x.fillStyle=C.bg;x.fillRect(0,0,w,h);if(!LD)return;
+  const L=40,T=36,B=10,ph=h-T-B,pw=w-L-8;const lo=Math.floor((LD.noise-8)/10)*10,hi=Math.max(lo+50,Math.ceil((Math.max(...trace.map(v=>v/10),LD.noise+30)+4)/10)*10);
+  const fy=v=>T+ph-(v-lo)/(hi-lo)*ph;x.strokeStyle=C.grid;x.fillStyle=C.gridT;x.font='11px "Red Hat Mono",monospace';
+  for(let v=lo;v<=hi;v+=10){x.beginPath();x.moveTo(L,fy(v));x.lineTo(w-8,fy(v));x.stroke();x.fillText(v,4,fy(v)+4)}
+  const n=trace.length,bw=pw/400;
+  trace.forEach((v,i)=>{const y=fy(v/10);const t=Math.max(0,Math.min(1,(v/10-LD.noise)/40));const c=LUT[Math.round(t*255)];x.fillStyle=`rgb(${c})`;x.fillRect(L+(400-n+i)*bw,y,Math.max(1,bw),T+ph-y)});
+  x.setLineDash([4,5]);x.strokeStyle='rgba(247,228,99,.6)';x.beginPath();x.moveTo(L,fy(LD.noise+LD.thr));x.lineTo(w-8,fy(LD.noise+LD.thr));x.stroke();x.setLineDash([]);
+}
+$('#bListen').onclick=async()=>{await setRf({lf:+$('#lF').value,lbw:+$('#lBw').value});trace=[];tSeq=0;await setMode('listen')};
+
+// ---------- link
+let KD=null;
+function linkInfo(){
+  const sf=+$('#kSf').value,bw=+$('#kBw').value;const sens=-174+10*Math.log10(bw*1000)+6+[-7.5,-10,-12.5,-15,-17.5,-20][sf-7];
+  $('#linkInfo').textContent=`Receiver sensitivity at SF${sf} / ${bw} kHz ≈ ${sens.toFixed(1)} dBm · airtime for a ping ≈ ${airtime(sf,bw,16)} ms · higher SF reaches further but is slower.`;
+}
+['#kSf','#kBw'].forEach(s=>$(s).onchange=linkInfo);
+$('#segRole').onclick=e=>{const b=e.target.closest('button');if(b){pressSeg('#segRole',b.dataset.r,'r');paintStatus()}};
+$('#bLink').onclick=async()=>{
+  const role=$('#segRole [aria-pressed=true]').dataset.r;
+  if(S.mode===role){await setMode('sweep');return}
+  await setRf({lora:+$('#kF').value,sf:+$('#kSf').value,bw:+$('#kBw').value,tx:+$('#kTx').value,ping:+$('#kPing').value});
+  await setMode(role);toast(role==='link'?'Pinging…':'Waiting for pings…');
+};
+function gauge(id,margin){$(id).style.left=Math.max(0,Math.min(100,margin/40*100))+'%'}
+async function pollLink(){
+  const d=await api('/api/link');KD=d;const reply=d.mode==='reply';
+  if(reply){
+    $('#uR').innerHTML=d.answered?`${f1(d.pingRssi,0)}<i>dBm</i>`:'–<i>dBm</i>';$('#uS').textContent='SNR '+(d.answered?f1(d.pingSnr):'–');gauge('#uN',d.pingRssi-d.sens);
+    $('#uX').textContent=d.answered?`heard from ${d.peer} · margin ${f1(d.pingRssi-d.sens,0)} dB · ${Math.round(d.pingAgo/1000)} s ago`:'';
+    $('#dR').innerHTML='–<i>dBm</i>';$('#dX').textContent='measured at the pinging end';
+    $('#kSent').textContent=d.answered;$('#kLoss').innerHTML='–<i>%</i>';$('#kRtt').innerHTML='–<i>ms</i>';$('#kPeer').textContent=d.answered?d.peer:'–';
+    verdict(d.answered?d.pingRssi-d.sens:null,d.answered?d.pingSnr-d.snrLim:null,0,d.answered);
+  } else {
+    const has=d.replies>0;
+    $('#uR').innerHTML=has?`${f1(d.upRssi,0)}<i>dBm</i>`:'–<i>dBm</i>';$('#uS').textContent='SNR '+(has?f1(d.upSnr):'–');gauge('#uN',has?d.upRssi-d.sens:0);
+    $('#dR').innerHTML=has?`${f1(d.dnRssi,0)}<i>dBm</i>`:'–<i>dBm</i>';$('#dS').textContent='SNR '+(has?f1(d.dnSnr):'–');gauge('#dN',has?d.dnRssi-d.sens:0);
+    $('#uX').textContent=has?`avg ${f1(d.upAvg)} · range ${f1(d.upMin,0)} to ${f1(d.upMax,0)} · margin ${f1(d.upRssi-d.sens,0)} dB`:'';
+    $('#dX').textContent=has?`avg ${f1(d.dnAvg)} · range ${f1(d.dnMin,0)} to ${f1(d.dnMax,0)} · margin ${f1(d.dnRssi-d.sens,0)} dB`:'';
+    const loss=d.sent?100*(d.sent-d.replies)/d.sent:0;
+    $('#kSent').textContent=d.sent;$('#kLoss').innerHTML=`${d.sent?loss.toFixed(1):'–'}<i>%</i>`;$('#kRtt').innerHTML=`${has?d.rtt:'–'}<i>ms</i>`;$('#kPeer').textContent=has?d.peer:'–';
+    verdict(has?Math.min(d.upRssi,d.dnRssi)-d.sens:null,has?Math.min(d.upSnr,d.dnSnr)-d.snrLim:null,loss,d.sent>0);
+  }
+  drawLink();
+}
+function verdict(margin,snrM,loss,started){
+  let col='var(--faint)',t='Waiting',m='Start a test, with the far unit set to reply.';
+  if(started&&margin==null){col='var(--bad)';t='No reply';m='Nothing heard back. Check the far unit is on Link reply with the same frequency, SF and bandwidth, then try a higher SF.'}
+  else if(margin!=null){
+    const mg=margin.toFixed(0), ls=loss.toFixed(0);
+    if(margin<10){col='var(--bad)';t='Marginal';m=`Only ${mg} dB of margin on the weaker direction${loss>=1?`, ${ls}% lost`:''}. Expect dropped reads. Raise or move the antenna, clear the path, or add a relay.`}
+    else if(loss>=15){col='var(--bad)';t='Signal fine, packets lost';m=`${mg} dB of margin, yet ${ls}% of pings were lost. That points to collisions or interference on this channel, not distance. Sweep the band here.`}
+    else if(snrM!=null&&snrM<3){col='var(--warn)';t='Strong but noisy';m='Plenty of signal, but SNR is close to the limit: something else is on this channel. Sweep here and look for a nearby transmitter.'}
+    else if(margin<20){col='var(--warn)';t='Usable, watch it';m=`${mg} dB of margin. Fine today, but rain, leaves or a parked truck can take it out. Look for a better antenna spot.`}
+    else if(loss>=5){col='var(--warn)';t='Strong, some loss';m=`${mg} dB of margin with ${ls}% of pings lost. Usually busy-channel collisions; watch it over a few minutes.`}
+    else{col='var(--ok)';t='Solid link';m=`${mg} dB of fade margin on the weaker direction. Plenty for weather, foliage and doors.`}
+  }
+  $('#verdict').innerHTML=`<span class="lamp" style="background:${col};box-shadow:0 0 12px ${col}"></span><div><b>${t}</b><div class="dim">${esc(m)}</div></div>`;
+}
+function drawLink(){
+  const cv=$('#cvLink');const [x,w,h]=fit(cv);x.fillStyle=C.bg;x.fillRect(0,0,w,h);if(!KD||!KD.ring.length)return;
+  const L=44,T=34,B=12,ph=h-T-B,pw=w-L-10,rs=KD.ring;const vals=rs.filter(r=>r[1]).flatMap(r=>[r[2]/10,r[4]/10]).filter(v=>v!==0);
+  const lo=Math.floor((Math.min(KD.sens,...vals)-5)/10)*10,hi=Math.max(lo+40,Math.ceil((Math.max(...vals,lo+30)+5)/10)*10);
+  const fy=v=>T+ph-(v-lo)/(hi-lo)*ph,fx=i=>L+i/119*pw;x.strokeStyle=C.grid;x.fillStyle=C.gridT;x.font='11px "Red Hat Mono",monospace';
+  for(let v=lo;v<=hi;v+=10){x.beginPath();x.moveTo(L,fy(v));x.lineTo(w-10,fy(v));x.stroke();x.fillText(v,4,fy(v)+4)}
+  x.setLineDash([5,5]);x.strokeStyle=C.c4;x.beginPath();x.moveTo(L,fy(KD.sens));x.lineTo(w-10,fy(KD.sens));x.stroke();x.setLineDash([]);x.fillStyle=C.c4;x.fillText('sensitivity',L+4,fy(KD.sens)-4);
+  const off=120-rs.length;
+  const ln=(k,col)=>{x.beginPath();let st=false;rs.forEach((r,i)=>{if(!r[1]||!r[k]){st=false;return}const X=fx(off+i),Y=fy(r[k]/10);st?x.lineTo(X,Y):x.moveTo(X,Y);st=true});x.strokeStyle=col;x.lineWidth=2;x.stroke()};
+  ln(2,C.c3);ln(4,C.c2);
+  rs.forEach((r,i)=>{if(!r[1]){x.fillStyle=C.c4;x.fillRect(fx(off+i)-1.5,T+ph-8,3,8)}});
+}
+
+// ---------- beacon / count
+let PD=null;
+$('#segPk').onclick=e=>{const b=e.target.closest('button');if(b){pressSeg('#segPk',b.dataset.p,'p');$('#pPatL').hidden=b.dataset.p!=='beacon';paintStatus()}};
+$('#pPatL').hidden=true;
+$('#bPk').onclick=async()=>{const p=$('#segPk [aria-pressed=true]').dataset.p;if(S.mode===p){await setMode('sweep');return}
+  await setRf({lora:+$('#pF').value,sf:+$('#pSf').value,bw:+$('#pBw').value,pat:+$('#pPat').value});await setMode(p)};
+async function pollCount(){
+  const d=await api('/api/count');PD=d;const beacon=d.mode==='beacon';
+  const k=beacon?[['Packets sent',d.sent,''],['Failed',d.txFail,''],['On',f1(d.txMHz,3),'MHz'],['Power',S.rf.tx,'dBm']]
+    :[['Heard',d.heard,''],['Lost',d.lost,''],['Loss',d.heard+d.lost?(100*d.lost/(d.heard+d.lost)).toFixed(1):'–','%'],['RSSI',d.heard?f1(d.rssi,0):'–','dBm'],['SNR',d.heard?f1(d.snr):'–','dB'],['From',d.heard?d.from:'–','']];
+  $('#pkKpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b class="num">${esc(b)}<i>${c}</i></b></div>`).join('');
+  const cv=$('#cvPk');const [x,w,h]=fit(cv);x.fillStyle=C.bg;x.fillRect(0,0,w,h);
+  if(!d.recent.length){x.fillStyle=C.faint;x.font='14px sans-serif';x.fillText(beacon?'sending…':'no packets heard yet',16,h/2);return}
+  const L=44,T=16,ph=h-T-14,pw=w-L-10,lo=Math.floor((Math.min(...d.recent.map(r=>r[1]))-8)/10)*10,hi=lo+60,fy=v=>T+ph-(v-lo)/(hi-lo)*ph;
+  x.strokeStyle=C.grid;x.fillStyle=C.gridT;x.font='11px "Red Hat Mono",monospace';for(let v=lo;v<=hi;v+=10){x.beginPath();x.moveTo(L,fy(v));x.lineTo(w-10,fy(v));x.stroke();x.fillText(v,4,fy(v)+4)}
+  d.recent.forEach((r,i)=>{const X=L+i/59*pw;const t=Math.max(0,Math.min(1,(r[2]+20)/30));const c=LUT[Math.round(t*255)];x.fillStyle=`rgb(${c})`;x.beginPath();x.arc(X,fy(r[1]),4,0,7);x.fill()});
+}
+
+// ---------- survey
+let PTS=[], metric='nf';
+async function loadSurvey(){try{PTS=(await api('/api/survey')).points;paintSurvey()}catch(e){}}
+function paintSurvey(){
+  const key={nf:'nf',pk:'pk',up:'up',dn:'dn'}[metric];
+  $('#ptRows').innerHTML=PTS.slice().reverse().slice(0,200).map(p=>`<tr><td>${p.n}</td><td>${p.t?new Date(p.t*1000).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'–'}</td><td class="l">${esc(p.label)}${p.note?`<br><small>${esc(p.note)}</small>`:''}</td><td>${esc(p.mode)}</td><td>${f1(p.nf,0)}</td><td>${f1(p.pk,0)}</td><td>${f1(p.up,0)}</td><td>${f1(p.dn,0)}</td><td>${p.loss==null?'–':f1(p.loss,0)+'%'}</td><td>${p.lat?'✓':'–'}</td><td><button class="btn small" data-del="${p.n}" aria-label="Delete point ${p.n}">✕</button></td></tr>`).join('')||'<tr><td class="l" colspan="11">No points yet. Walk to a meter and press Mark here.</td></tr>';
+  const cv=$('#cvMap');const [x,w,h]=fit(cv);x.fillStyle=C.bg;x.fillRect(0,0,w,h);
+  const g=PTS.filter(p=>p.lat&&p[key]!=null);
+  if(!g.length){x.fillStyle=C.faint;x.font='14px sans-serif';x.fillText(PTS.length?'no GPS-tagged points for this measure':'marked points appear here',16,h/2);$('#mapLegend').innerHTML='';$('#mapInfo').textContent='';return}
+  const lat0=g.reduce((a,p)=>a+p.lat,0)/g.length,lon0=g.reduce((a,p)=>a+p.lon,0)/g.length,k=111320,kx=k*Math.cos(lat0*Math.PI/180);
+  const xy=g.map(p=>[(p.lon-lon0)*kx,(p.lat-lat0)*k]);const ext=Math.max(40,...xy.map(([a,b])=>Math.max(Math.abs(a),Math.abs(b))))*1.15;
+  const sc=Math.min(w,h)/2/ext,cx=w/2,cy=h/2;
+  // grid rings in round metres
+  const step=[10,25,50,100,250,500,1000,2500,5000].find(s=>s*sc>45)||10000;
+  x.strokeStyle=C.grid;x.fillStyle=C.gridT;x.font='11px "Red Hat Mono",monospace';
+  for(let r=step;r*sc<Math.max(w,h);r+=step){x.beginPath();x.arc(cx,cy,r*sc,0,7);x.stroke();x.fillText(r>=1000?(r/1000)+' km':r+' m',cx+r*sc+3,cy-3)}
+  x.fillStyle=C.ink;x.font='bold 12px sans-serif';x.fillText('N ↑',12,22);
+  const vals=g.map(p=>p[key]);const vlo=Math.min(...vals),vhi=Math.max(...vals,vlo+1);
+  const good=metric==='up'||metric==='dn';
+  g.forEach((p,i)=>{let t=(p[key]-vlo)/(vhi-vlo);if(good)t=1-t;const c=LUT[Math.round((0.15+t*0.85)*255)];const X=cx+xy[i][0]*sc,Y=cy-xy[i][1]*sc;x.fillStyle=`rgb(${c})`;x.beginPath();x.arc(X,Y,7,0,7);x.fill();x.strokeStyle='#081030';x.lineWidth=2;x.stroke();x.fillStyle=C.ink;x.font='11px "Red Hat Mono",monospace';x.fillText(p.n,X+9,Y+4)});
+  $('#mapLegend').innerHTML=`<span>${good?'strong':'low'} ${vhi===vlo?'':f1(good?vhi:vlo,0)}</span><span style="display:inline-block;width:70px;height:8px;border-radius:4px;background:linear-gradient(90deg,#3b4fd8,#4fc1c6,#f7e463,#e8452c)"></span><span>${good?'weak':'high'} ${f1(good?vlo:vhi,0)}</span>`;
+  $('#mapInfo').textContent=`${g.length} of ${PTS.length} points have GPS. Rings every ${step>=1000?step/1000+' km':step+' m'} from the centre of the survey.`;
+}
+$('#aCsv').onclick=e=>{if(onBoard)return;e.preventDefault();
+  const q=v=>v==null?'':/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
+  const rows=['n,time_utc,lat,lon,hdop,label,note,mode,noise_dbm,peak_dbm,peak_mhz,occupancy_pct,up_rssi_dbm,up_snr_db,down_rssi_dbm,down_snr_db,link_loss_pct,listen_mhz,bursts_per_min,duty_pct'];
+  for(const p of PTS)rows.push([p.n,p.t?new Date(p.t*1000).toISOString():'',p.lat||'',p.lon||'',p.hdop,q(p.label),q(p.note),p.mode,p.nf,p.pk,p.pkf,p.occ,p.up,p.upS,p.dn,p.dnS,p.loss,p.lf,p.bpm,p.duty].map(v=>v==null?'':v).join(','));
+  saveFile(`MeterScope-survey-${stamp()}.csv`,new Blob([rows.join('\n')],{type:'text/csv'}))};
+$('#segMetric').onclick=e=>{const b=e.target.closest('button');if(b){metric=b.dataset.m;pressSeg('#segMetric',metric,'m');paintSurvey()}};
+$('#bMark').onclick=async()=>{const r=await post('/api/mark',{label:$('#sLabel').value,note:$('#sNote').value});toast('Point '+r.n+' saved');$('#sNote').value='';loadSurvey()};
+$('#sAuto').onchange=()=>setRf({auto:+$('#sAuto').value});
+$('#ptRows').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.armed){await post('/api/survey/del',{n:b.dataset.del});loadSurvey()}else{b.dataset.armed=1;b.textContent='Sure?';setTimeout(()=>{b.textContent='✕';delete b.dataset.armed},2500)}};
+$('#bClear').onclick=async e=>{const b=e.currentTarget;if(b.dataset.armed){await post('/api/survey/clear');delete b.dataset.armed;b.textContent='New survey';loadSurvey();toast('New survey started')}else{b.dataset.armed=1;b.textContent='Tap again to start fresh';setTimeout(()=>{delete b.dataset.armed;b.textContent='New survey'},3000)}};
+
+// ---------- calculators
+function airtime(sf,bw,bytes){const ts=2**sf/(bw*1000);const de=(sf>=11&&bw===125)?1:0;const n=8+Math.max(Math.ceil((8*bytes-4*sf+28+16)/(4*(sf-2*de)))*5,0);return Math.round((12.25+n)*ts*1000)}
+const fspl=(dKm,f)=>20*Math.log10(dKm)+20*Math.log10(f)+32.44;
+const CABLE={'LMR-600':2.5,'LMR-400':3.9,'LMR-240':7.6,'LMR-195':11.1,'RG-58':16,'RG-174':30};
+const CALCS=[
+ {t:'Power units',d:'dBm, watts and microvolts across 50 Ω.',in:[['p','Power dBm',-60,1]],out:v=>{const mw=10**(v.p/10);const uv=Math.sqrt(mw/1000*50)*1e6;return [[fmtW(mw/1000),'power'],[(v.p+107).toFixed(1)+' dBµV',uv<1?uv.toFixed(3)+' µV':uv<1000?uv.toFixed(1)+' µV':(uv/1000).toFixed(2)+' mV']]}},
+ {t:'Free-space path loss',d:'The best case: no ground, walls or trees.',in:[['d','Distance m',800,1],['f','Frequency MHz',915,.1]],out:v=>{const l=fspl(v.d/1000,v.f);return [[l.toFixed(1)+' dB','path loss'],[(30-l).toFixed(1)+' dBm','a 1 W (30 dBm) transmitter arrives at']]}},
+ {t:'Link budget',d:'Will it close? Transmit power, antennas, cables, distance and the radio\'s sensitivity.',in:[['tx','TX power dBm',20,1],['gt','TX antenna dBi',2,.5],['gr','RX antenna dBi',2,.5],['cl','Cable losses dB',1,.5],['d','Distance m',1500,10],['n','Path exponent (2 open, 3 suburb, 3.5 urban)',3,.1],['sf','LoRa SF',9,1],['bw','Bandwidth kHz',125,125]],
+  out:v=>{const pl=fspl(.001,915)+10*v.n*Math.log10(Math.max(1,v.d));const rx=v.tx+v.gt+v.gr-v.cl-pl;const sens=-174+10*Math.log10(v.bw*1000)+6+[-7.5,-10,-12.5,-15,-17.5,-20][Math.max(0,Math.min(5,v.sf-7))];const m=rx-sens;return [[rx.toFixed(1)+' dBm','received'],[(m>=0?'+':'')+m.toFixed(1)+' dB',m>=20?'margin: solid':m>=10?'margin: usable':m>=0?'margin: marginal':'will not close']]}},
+ {t:'Fresnel zone',d:'Keep 60% of the first zone clear of roofs, trees and terrain at the midpoint.',in:[['d','Path length m',2000,10],['f','Frequency MHz',915,.1]],out:v=>{const lam=299.792458/v.f;const r=Math.sqrt(lam*v.d/4);const eb=(v.d/1000)**2*1000/(8*8500);return [[r.toFixed(1)+' m','zone radius at midpoint'],[(0.6*r).toFixed(1)+' m','60% clearance needed'],[eb.toFixed(2)+' m','earth bulge (4/3 earth)']]}},
+ {t:'Distance from RSSI',d:'A rough guess from a reading, using the log-distance model. Good for "which way and how far".',in:[['rssi','Measured dBm',-90,1],['tx','Their TX dBm (EIRP)',27,1],['n','Path exponent',3,.1]],out:v=>{const pl0=fspl(.001,915);const d=10**((v.tx-v.rssi-pl0)/(10*v.n));return [[d>=1000?(d/1000).toFixed(2)+' km':d.toFixed(0)+' m','estimated distance'],['×'+(10**(6/(10*v.n))).toFixed(2),'error for ±6 dB of fading']]}},
+ {t:'Coax loss',d:'Loss of a run of cable at 915 MHz (typical datasheet figures; check yours).',sel:['cab','Cable',Object.keys(CABLE),'LMR-240'],in:[['len','Length ft',20,1],['con','Connectors',2,1]],out:v=>{const l=CABLE[v.cab]*v.len/100+0.15*v.con;return [[l.toFixed(2)+' dB','total loss'],[(100*(1-10**(-l/10))).toFixed(0)+'%','of the power lost']]}},
+ {t:'EIRP / ERP',d:'What actually leaves the antenna. FCC 15.247 allows up to 36 dBm EIRP (4 W) in this band with digital modulation or hopping.',in:[['tx','Conducted dBm',20,1],['g','Antenna dBi',3,.5],['cl','Cable loss dB',.5,.1]],out:v=>{const e=v.tx+v.g-v.cl;return [[e.toFixed(1)+' dBm EIRP',fmtW(10**(e/10)/1000)],[(e-2.15).toFixed(1)+' dBm ERP','(dipole referenced)']]}},
+ {t:'LoRa airtime',d:'How long one packet is on the air, and the most you can send at a 1% duty cycle.',in:[['sf','SF',9,1],['bw','Bandwidth kHz',125,125],['b','Payload bytes',24,1]],out:v=>{const a=airtime(Math.max(7,Math.min(12,v.sf)),v.bw,v.b);return [[a+' ms','on air'],[Math.floor(36000/a)+' / hour','packets at 1% duty']]}},
+];
+function fmtW(w){w*=1.000001;return w>=1?w.toFixed(2)+' W':w>=1e-3?(w*1e3).toFixed(2)+' mW':w>=1e-6?(w*1e6).toFixed(2)+' µW':w>=1e-9?(w*1e9).toFixed(2)+' nW':(w*1e12).toFixed(2)+' pW'}
+$('#calcs').innerHTML=CALCS.map((c,ci)=>`<div class="card calc" data-c="${ci}"><div><h3>${c.t}</h3><p class="note">${c.d}</p></div><div class="form">${c.sel?`<label class="f">${c.sel[1]}<select id="c${ci}-${c.sel[0]}">${c.sel[2].map(o=>`<option${o===c.sel[3]?' selected':''}>${o}</option>`).join('')}</select></label>`:''}${c.in.map(([k,l,v,s])=>`<label class="f">${l}<input id="c${ci}-${k}" type="number" value="${v}" step="${s}" inputmode="decimal"></label>`).join('')}</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))" id="co${ci}"></div></div>`).join('');
+function runCalc(ci){const c=CALCS[ci],v={};c.in.forEach(([k])=>v[k]=+$(`#c${ci}-${k}`).value||0);if(c.sel)v[c.sel[0]]=$(`#c${ci}-${c.sel[0]}`).value;$('#co'+ci).innerHTML=c.out(v).map(([a,b])=>`<div><output>${esc(a)}</output><small>${esc(b)}</small></div>`).join('')}
+CALCS.forEach((_,i)=>runCalc(i));
+$('#calcs').addEventListener('input',e=>{const c=e.target.closest('[data-c]');if(c)runCalc(+c.dataset.c)});
+
+// ---------- reference
+const REF=[
+ ['Reading the numbers',`<table><tbody>
+  <tr><td>−40 to −70 dBm</td><td class="l">Very strong. Close in; above −30 the receiver can overload (fit an attenuator).</td></tr>
+  <tr><td>−70 to −85</td><td class="l">Good, reliable link.</td></tr>
+  <tr><td>−85 to −100</td><td class="l">Fair. Works on a quiet channel; check the margin and SNR.</td></tr>
+  <tr><td>−100 to −115</td><td class="l">Weak. Only the slow, long-range modes get through.</td></tr>
+  <tr><td>Below −115</td><td class="l">At or under most receivers' sensitivity.</td></tr></tbody></table>
+  <p class="note">Fade margin (signal above sensitivity): 20 dB or more is solid, 10–20 dB usable, under 10 dB expect drop-outs. SNR above about +5 dB is clean; LoRa still decodes below zero, down to −7.5 dB at SF7 and −20 dB at SF12.</p>`],
+ ['A meter won\'t communicate',`<ol>
+  <li><b>Spectrum</b> at the meter: is the noise floor normal (about −110 to −115 dBm on a quiet site)? A floor 10 dB or more higher points to local interference.</li>
+  <li>Watch <b>Signals heard</b> for a minute: neighbouring meters and routers should show as short bursts across the band. Nothing heard means no network nearby, or a shielded spot.</li>
+  <li><b>Link test</b> from the meter to the nearest router or a good neighbour, with the second MeterScope there. Note margin both ways.</li>
+  <li>Compare up and down: a big imbalance (over 6–8 dB) suggests interference at one end, or a damaged antenna or connector.</li>
+  <li>Check the install: steel enclosures, meter rooms, below-grade sockets and foil-backed walls each cost 10–30 dB.</li>
+  <li><b>Mark</b> the reading with the meter number so the case has evidence.</li></ol>`],
+ ['Hunting interference',`<ol>
+  <li>Sweep with <b>max hold</b> on and video averaging at 8–16 to see both bursts and steady carriers.</li>
+  <li>A flat raised floor across the band is broadband noise (failing power supplies, LED drivers, arcing hardware). A narrow steady peak is a carrier.</li>
+  <li>Tap the peak and <b>Zoom here</b>: the occupied width tells you the type. 125 kHz and 500 kHz shapes are LoRa; about 200 kHz hopping is AMI mesh; a few kHz is a carrier or old analog device.</li>
+  <li><b>Listen</b> on it: steady duty near 100% means something keyed on all the time. Regular bursts every few seconds are a polling device.</li>
+  <li>Walk it down: log points with <b>auto-log</b> on and colour the survey by peak. The hot spot is the source. Shield the antenna with your body to find the direction.</li></ol>`],
+ ['Rules for transmitting',`<ul>
+  <li>902–928 MHz is shared under FCC Part 15.247: up to 1 W conducted (36 dBm EIRP with a 6 dBi antenna) for frequency-hopping or digital modulation.</li>
+  <li>MeterScope's Link and Beacon use LoRa test packets at up to 20 dBm, with gaps between packets so the band's other users are not crowded.</li>
+  <li>It is also the 33 cm amateur band (secondary); licensed hams may run more power under Part 97 rules.</li>
+  <li>Utility AMI networks are critical infrastructure: test with low power and short sessions, and never on a channel you can see is in heavy use.</li></ul>`],
+ ['RF exposure',`<p>At 915 MHz the FCC public limit is about 0.61 mW/cm² and the occupational limit about 3.05 mW/cm² (f/1500 and f/300). A 20 dBm handheld is far below either at any normal distance. Collectors and routers with high-gain antennas deserve a respectful gap while transmitting.</p>`],
+];
+$('#refCards').innerHTML=REF.map(([t,h])=>`<div class="card"><h3 style="margin-top:0">${t}</h3>${h}</div>`).join('');
+function drawBand(){
+  const cv=$('#cvBand');const [x,w,h]=fit(cv);x.fillStyle=C.bg;x.fillRect(0,0,w,h);
+  const L=12,R=12,pw=w-L-R,fx=f=>L+(f-901.5)/(928.5-901.5)*pw,rowH=Math.max(18,(h-34)/REFBANDS.length);
+  x.font='12px "Red Hat Text",sans-serif';
+  REFBANDS.forEach(([n,lo,hi,col],i)=>{const y=6+i*rowH;x.fillStyle=col;x.globalAlpha=.9;x.fillRect(fx(lo),y,Math.max(3,fx(hi)-fx(lo)),rowH-5);x.globalAlpha=1;x.fillStyle=col==='#f7e463'||col==='#4fc1c6'?'#0b1433':C.ink;
+    const tw=x.measureText(n).width;if(fx(hi)-fx(lo)>tw+10)x.fillText(n,fx(lo)+6,y+rowH-9);else{x.fillStyle=C.ink;const X=fx(hi)+6+tw<w?fx(hi)+6:fx(lo)-tw-6;x.fillText(n,X,y+rowH-9)}});
+  x.fillStyle=C.gridT;x.font='11px "Red Hat Mono",monospace';for(let f=902;f<=928;f+=2){const X=fx(f);x.fillRect(X,h-24,1,5);x.fillText(f,X-10,h-6)}
+}
+
+// ---------- updates from GitHub
+const APP_VER='1.1.0', PAGES='https://hardwaremack-prog.github.io/MeterScope/';
+let LATEST=null;
+const vnum=v=>String(v||'0').split('.').map(n=>parseInt(n)||0).reduce((a,n)=>a*1000+n,0);
+function updPaint(){
+  $('#uCur').textContent='v'+(S?.ver||APP_VER);$('#verTag').textContent='v'+(S?.ver||APP_VER);
+  if(!LATEST)return;
+  const newer=vnum(LATEST.version)>vnum(S?.ver||APP_VER);
+  $('#uNew').textContent='v'+LATEST.version;$('#bUpd').hidden=!newer;$('#bInst').hidden=!newer;
+  $('#uNotes').textContent=LATEST.notes?('What\'s new in '+LATEST.version+':\n'+LATEST.notes.replace(/^- /gm,'• ')):'';
+  if(!S?.upd?.busy)$('#uMsg').textContent=newer?`Version ${LATEST.version} is ready${LATEST.via==='board'?' (the board will download it itself)':''}.`:'You have the newest version.';
+}
+async function checkUpdates(quiet){
+  let v=null,via='';
+  try{const r=await fetch(PAGES+'version.json',{cache:'no-store'});if(r.ok){v=await r.json();via='browser'}}catch(e){}
+  if(!v&&!DEMO&&S?.online){try{const j=await post('/api/update/check');if(j&&j.version){v=j;via='board'}}catch(e){}}
+  if(!v){if(!quiet)$('#uMsg').textContent='Can\'t reach GitHub from here. Either let the board join a Wi-Fi network with internet (Wi-Fi card, "Also join network"), or connect it to a laptop that is online and press Connect USB.';return}
+  LATEST=Object.assign(v,{via});updPaint();
+}
+$('#bChk').onclick=()=>{$('#uMsg').textContent='Checking GitHub…';checkUpdates(false)};
+$('#bUpd').onclick=()=>show('settings');
+const uBar=p=>{$('#uBarW').hidden=false;$('#uBar').style.width=Math.max(0,Math.min(100,p))+'%'};
+$('#bInst').onclick=async()=>{
+  if(DEMO){$('#uMsg').textContent='Connect to a MeterScope to update it.';return}
+  const f=LATEST?.files?.[S.boardId];if(!f){$('#uMsg').textContent='No update for this board in the release.';return}
+  $('#bInst').disabled=true;
+  try{
+    if(LATEST.via==='board'){                                    // the board downloads it itself
+      await post('/api/update/install');$('#uMsg').textContent='The board is downloading from GitHub…';
+      const t=setInterval(async()=>{try{await pollStatus();const u=S.upd;uBar(u.pct);$('#uMsg').textContent=u.msg;if(u.done||u.failed){clearInterval(t);$('#bInst').disabled=false}}catch(e){$('#uMsg').textContent='Restarting… reconnect in 20 seconds.';clearInterval(t)}},1000);
+      return;
+    }
+    $('#uMsg').textContent='Downloading '+LATEST.version+' from GitHub…';uBar(2);
+    const buf=new Uint8Array(await (await fetch(PAGES+f.app,{cache:'no-store'})).arrayBuffer());
+    if(buf.length!==f.size)throw new Error('download incomplete');
+    let r=await post('/api/ota/begin',{size:buf.length,md5:f.md5});if(!r.ok)throw new Error('the board refused the update');
+    const CH=3072;
+    for(let o=0;o<buf.length;o+=CH){
+      const part=buf.subarray(o,o+CH);let bin='';for(let i=0;i<part.length;i++)bin+=String.fromCharCode(part[i]);
+      r=await post('/api/ota/chunk',{d:btoa(bin)});if(!r.ok)throw new Error('sending stopped part way');
+      uBar(5+o/buf.length*93);$('#uMsg').textContent=`Sending to the board${USB.port?' over USB':''}… ${Math.round(o/buf.length*100)}%`;
+    }
+    r=await post('/api/ota/end');
+    if(!r.ok)throw new Error(r.msg||'not verified');
+    uBar(100);$('#uMsg').textContent='Updated to '+LATEST.version+' and verified. The board is restarting; reconnect in 20 seconds.';toast('Updated to v'+LATEST.version);
+  }catch(e){$('#uMsg').textContent='Update not installed: '+e.message+'. The board keeps running the old version.'}
+  $('#bInst').disabled=false;
+};
+
+// ---------- settings
+function fillSettings(){if(!S)return;$$('#v-settings [data-k]').forEach(el=>{const k=el.dataset.k;const v=k in S.rf?S.rf[k]:S.dev[k];if(v!=null&&document.activeElement!==el)el.value=v});paintDev()}
+function paintDev(){const rows=[['Board',S.board],['Firmware',S.name+' '+S.ver],['Unit ID',S.id],['Radio',S.radio?'SX1262 ready':'not found: '+S.radioErr],['Hotspot',S.dev.ap+' · '+S.ip],['Joined network',S.staIp||'–'],['Up',Math.floor(S.up/3600)+' h '+Math.floor(S.up%3600/60)+' min'],['Memory free',Math.round(S.heap/1024)+' KB + '+Math.round(S.psram/1024)+' KB PSRAM'],['Flash log space',Math.round(S.flashFree)+' of '+Math.round(S.flashTotal)+' KB free'],['microSD',S.sd?S.sdFree+' of '+S.sdTotal+' MB free':'none'],['Survey points',S.points],['GPS',S.gps.present?(S.gps.fix?`${S.gps.lat.toFixed(5)}, ${S.gps.lon.toFixed(5)} · hdop ${S.gps.hdop}`:'searching'):'none']];
+  $('#devRows').innerHTML=rows.map(([a,b])=>`<tr><td class="l" style="color:var(--dim)">${a}</td><td class="l">${esc(b)}</td></tr>`).join('')}
+$('#v-settings').addEventListener('change',async e=>{const el=e.target.closest('[data-k]');if(!el)return;const k=el.dataset.k;const v=el.type==='number'||el.type==='range'||el.tagName==='SELECT'?+el.value:el.value;await setRf({[k]:v});if(k in S.dev)S.dev[k]=v;toast('Saved')});
+$('#bCalUse').onclick=()=>{if(specD)$('#cRead').value=f1(specD.bp)};
+$('#bCal').onclick=async()=>{const k=+$('#cKnown').value,r=+$('#cRead').value;if(!$('#cKnown').value||!$('#cRead').value){toast('Enter both levels');return}const off=+(S.rf.cal+(k-r)).toFixed(1);await setRf({cal:off});fillSettings();toast('Offset now '+off+' dB')};
+$('#bReboot').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Tap again to restart';setTimeout(()=>{delete b.dataset.armed;b.textContent='Restart'},3000);return}await post('/api/reboot').catch(()=>{});toast('Restarting…')};
+$('#fOta').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(DEMO||USB.port){$('#otaMsg').textContent=USB.port?'Firmware updates go over Wi-Fi: join the board\'s hotspot, or use the web installer over USB.':'Connect to a board to update it.';return}
+  $('#otaMsg').textContent='Uploading '+f.name+'…';const fd=new FormData();fd.append('fw',f);
+  try{const r=await fetch('/api/ota',{method:'POST',body:fd});const j=await r.json();$('#otaMsg').textContent=j.ok?'Updated. The board is restarting; reconnect in 20 seconds.':'The update did not take. Check it is the right board\'s -app.bin file.'}catch(x){$('#otaMsg').textContent='Upload interrupted. Try again closer to the board.'}};
+
+// ---------- demo board (used when the page is not served by a MeterScope)
+const Demo=(()=>{
+  const st={mode:'sweep',rf:{cal:0,att:0,cable:0,ant:2,thr:10,dwell:1500,avg:4,zc:911.6,zs:2,zstep:50,lf:911.6,lbw:234,lora:915,bw:125,sf:9,tx:14,ping:1000,pat:0,txmin:2,txmax:20},
+    dev:{ap:'MeterScope-7C2A',appass:'meterscope',sta:'',tech:'',site:'',auto:0,contrast:200},sweeps:0,wfSeq:0,hitSeq:0,mx:[],mn:[],busy:[],samp:0,avg:[],
+    link:{sent:0,rep:0,ring:[]},cnt:{heard:0,lost:0,recent:[]},L:{t0:Date.now(),b:0,busy:0,hist:[0,0,0,0,0,0,0,0],tSeq:0,peak:-140,gaps:[]},pts:[]};
+  const rnd=(a,b)=>a+Math.random()*(b-a), gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.4;
+  // sample survey around a made-up neighbourhood
+  const base=[42.4012,-83.1025];
+  [['M 4471902','alley side',-113,-71,-84,-88],['M 4471915','',-112,-68,-81,-83],['M 4471931','steel can',-110,-75,-97,-101],['M 4471950','basement',-106,-80,-104,-106],['Router 22','pole top',-114,-62,null,null],['M 4471977','',-111,-73,-89,-90],['M 4471988','near RFID dock',-99,-55,-92,-95]]
+   .forEach(([l,n,nf,pk,up,dn],i)=>st.pts.push({n:i+1,t:Math.floor(Date.now()/1000)-3600+i*420,lat:base[0]+rnd(-.0016,.0016),lon:base[1]+rnd(-.0022,.0022),hdop:1.1,label:l,note:n,mode:up==null?'sweep':'link',nf,pk,pkf:911.6,occ:rnd(2,9),up,upS:up==null?null:rnd(-2,9),dn,dnS:dn==null?null:rnd(-3,8),loss:up==null?null:Math.round(rnd(0,12)),lf:null,bpm:null,duty:null}));
+  function spec(){
+    const zoom=st.mode==='zoom';const r=st.rf;let n,f0,step,rbw;
+    if(zoom){step=r.zstep/1000;n=Math.min(241,Math.round(r.zs/step)+1);f0=r.zc-step*(n-1)/2;rbw=r.zstep*1.17}else{n=129;f0=902.2;step=.2;rbw=234.3}
+    const nf0=zoom?-113-10*Math.log10(234/rbw):-112.5;const cur=[],pk=[];
+    for(let i=0;i<n;i++){const f=f0+step*i;let p=10**((nf0+gauss())/10);
+      p+=10**((-78-((f-911.6)/(zoom?0.045:0.09))**2*6)/10);                      // steady carrier
+      p+=10**((-95-((f-923.9)/0.15)**2*8)/10);
+      if(Math.random()<.035)p+=10**(rnd(-98,-66)/10);                             // AMI bursts hopping
+      if(f>902.2&&f<914.9&&Math.random()<.012)p+=10**(rnd(-100,-84)/10);           // LoRaWAN uplinks
+      const v=10*Math.log10(p);cur.push(v);pk.push(v+Math.abs(gauss())*1.3)}
+    if(st.sweeps===0||st.avg.length!==n){st.avg=cur.slice();st.mx=pk.slice();st.mn=cur.slice();st.busy=Array(n).fill(0);st.samp=0}
+    const a=1/r.avg;cur.forEach((v,i)=>{st.avg[i]=st.avg[i]*(1-a)+v*a;st.mx[i]=Math.max(st.mx[i],pk[i]);st.mn[i]=Math.min(st.mn[i],v);if(pk[i]>nf0+r.thr)st.busy[i]++});
+    st.samp++;st.sweeps++;st.wfSeq++;
+    const sorted=cur.slice().sort((a,b)=>a-b);const nf=sorted.slice(0,n>>2).reduce((a,b)=>a+b,0)/(n>>2);
+    let bpi=0;pk.forEach((v,i)=>{if(v>pk[bpi])bpi=i});
+    const hits=[];pk.forEach((v,i)=>{if(v>nf+r.thr&&Math.random()<.3){hits.push([(f0+step*i).toFixed(3),1,Math.round(v),Math.round(nf),Math.floor(Date.now()/1000),0]);st.hitSeq++}});
+    const T=x=>x.map(v=>Math.round(v*10));
+    return {mode:st.mode,n,f0,step,rbw,nf,bp:pk[bpi],bpi,occ:st.busy.reduce((a,b)=>a+b,0)/n/st.samp*100,ovl:false,sweeps:st.sweeps,sweepMs:zoom?Math.round(n*1.9):412,seq:st.sweeps,cur:T(cur),avg:T(st.avg),pk:T(pk),mx:T(st.mx),mn:T(st.mn),busy:st.busy.map(b=>Math.round(b/st.samp*1000)),wfSeq:st.wfSeq,wf:[cur.map(v=>Math.round(v))],hitSeq:st.hitSeq,hits:hits.slice(0,3)};
+  }
+  function listen(){
+    const L=st.L,now=Date.now(),tr=[];
+    for(let i=0;i<50;i++){let v=-111+gauss();if(L.on>0){v=L.lvl+gauss();L.on--;if(!L.on){L.b++;L.hist[L.len<2?0:L.len<5?1:L.len<10?2:L.len<20?3:L.len<50?4:L.len<100?5:L.len<250?6:7]++;L.busy+=L.len;if(L.last)L.gaps.push(now-L.last);L.last=now}}
+      else if(Math.random()<.004){L.len=Math.round(rnd(1,60));L.on=Math.max(1,Math.round(L.len/5));L.lvl=rnd(-96,-70);L.peak=Math.max(L.peak,L.lvl)}
+      tr.push(Math.round(v*10))}
+    L.tSeq+=50;const g=L.gaps;
+    return {mode:'listen',mhz:st.rf.lf,now:tr[tr.length-1]/10,noise:-111.2,peak:L.peak,thr:st.rf.thr,elapsed:now-L.t0,bursts:L.b,busyMs:L.busy,gapAvg:g.length?g.reduce((a,b)=>a+b,0)/g.length:null,gapMin:0,gapMax:0,hist:L.hist,recent:[],tSeq:L.tSeq,trace:tr};
+  }
+  function link(){
+    const k=st.link;const reply=st.mode==='reply';
+    if(st.mode==='link'){k.sent++;const ok=Math.random()>.06;const up=-91+gauss()*2,dn=-94+gauss()*2;if(ok){k.rep++;k.up=up;k.dn=dn;k.us=rnd(1,6);k.ds=rnd(-1,4)}k.ring.push([k.sent,ok?1:0,ok?Math.round(up*10):0,ok?Math.round(k.us*4):0,ok?Math.round(dn*10):0,ok?Math.round(k.ds*4):0,ok?Math.round(rnd(380,420)):0]);if(k.ring.length>120)k.ring.shift();
+      k.upMin=Math.min(k.upMin??0,up);k.upMax=Math.max(k.upMax??-200,up);k.dnMin=Math.min(k.dnMin??0,dn);k.dnMax=Math.max(k.dnMax??-200,dn)}
+    const sens=-174+10*Math.log10(st.rf.bw*1000)+6+[-7.5,-10,-12.5,-15,-17.5,-20][st.rf.sf-7];
+    return {mode:st.mode,sent:k.sent,replies:k.rep,timeouts:k.sent-k.rep,upRssi:k.up,upSnr:k.us,dnRssi:k.dn,dnSnr:k.ds,rtt:402,upMin:k.upMin,upMax:k.upMax,dnMin:k.dnMin,dnMax:k.dnMax,upAvg:k.up,dnAvg:k.dn,peer:'91B4',peerTx:14,
+      answered:reply?(k.ans=(k.ans||0)+1):0,pingRssi:-89.5+gauss(),pingSnr:4.2,pingAgo:600,sens,snrLim:[-7.5,-10,-12.5,-15,-17.5,-20][st.rf.sf-7],air:airtime(st.rf.sf,st.rf.bw,16),ring:k.ring};
+  }
+  function count(){const c=st.cnt;if(st.mode==='beacon'){c.sent=(c.sent||0)+1}if(st.mode==='count'){if(Math.random()>.08){c.heard++;c.recent.push([c.heard+c.lost,Math.round(-97+gauss()*2),Math.round(rnd(-4,5)),st.rf.lora]);if(c.recent.length>60)c.recent.shift()}else c.lost++}
+    return {mode:st.mode,sent:c.sent||0,txFail:0,txMHz:st.rf.lora,heard:c.heard,lost:c.lost,bad:0,rssi:c.recent.length?c.recent[c.recent.length-1][1]:0,snr:c.recent.length?c.recent[c.recent.length-1][2]:0,from:'91B4',fromDbm:14,ago:800,recent:c.recent}}
+  return {api:async(path,opt)=>{
+    const [p,q]=path.split('?');const body=opt&&opt.body?Object.fromEntries(new URLSearchParams(opt.body)):{};
+    if(p==='/api/status'){const g={present:true,fix:true,lat:42.4012,lon:-83.1025,alt:180,hdop:0.9,sats:11,inView:16,kmh:0,course:0};return {name:'MeterScope',ver:APP_VER,online:false,upd:{busy:false,pct:-1,done:false,failed:false,msg:''},board:'Heltec V4',boardId:'v4',radio:true,radioErr:'',mode:st.mode,id:'7C2A',up:5025,heap:182000,psram:1890000,batt:78,battV:3.94,flashFree:9811,flashTotal:10048,sd:true,sdFree:29870,sdTotal:30436,clients:1,ip:'10.1.1.250',staIp:'',epoch:Math.floor(Date.now()/1000),points:st.pts.length,gps:g,rf:st.rf,dev:st.dev}}
+    if(p==='/api/spec')return spec();
+    if(p==='/api/listen')return listen();
+    if(p==='/api/link')return link();
+    if(p==='/api/count')return count();
+    if(p==='/api/survey')return {points:st.pts};
+    if(p==='/api/mode'){st.mode=body.m;st.sweeps=0;st.L={t0:Date.now(),b:0,busy:0,hist:[0,0,0,0,0,0,0,0],tSeq:0,peak:-140,gaps:[]};st.link={sent:0,rep:0,ring:[]};st.cnt={heard:0,lost:0,recent:[]};return {ok:true}}
+    if(p==='/api/set'){for(const[k,v]of Object.entries(body)){if(k in st.rf)st.rf[k]=+v;else st.dev[k]=isNaN(+v)?v:+v}st.sweeps=0;return {ok:true}}
+    if(p==='/api/reset'){st.sweeps=0;return {ok:true}}
+    if(p==='/api/mark'){const n=st.pts.length+1;st.pts.push({n,t:Math.floor(Date.now()/1000),lat:42.4012+rnd(-.001,.001),lon:-83.1025+rnd(-.001,.001),hdop:1,label:body.label||'',note:body.note||'',mode:st.mode,nf:-112,pk:-74,pkf:911.6,occ:4,up:null,dn:null,loss:null});return {ok:true,n}}
+    if(p==='/api/survey/del'){st.pts=st.pts.filter(x=>x.n!=body.n);return {ok:true}}
+    if(p==='/api/survey/clear'){st.pts=[];return {ok:true}}
+    return {ok:true};
+  }};
+})();
+
+// ---------- loops
+let busy=false;
+async function tick(){
+  if(busy||!S)return;busy=true;
+  try{
+    if((tab==='spectrum'||tab==='zoom'||tab==='settings')&&['sweep','zoom'].includes(S.mode))await pollSpec();
+    else if(tab==='listen'&&S.mode==='listen')await pollListen();
+    else if(tab==='link'&&['link','reply'].includes(S.mode))await pollLink();
+    else if(tab==='packets'&&['beacon','count'].includes(S.mode))await pollCount();
+  }catch(e){}
+  busy=false;
+}
+function drawAll(){if(tab==='ref')drawBand();if(tab==='survey')paintSurvey();if(specD&&(tab==='spectrum'||tab==='zoom'))paintSpec();if(tab==='listen')drawTrace();if(tab==='link')drawLink()}
+const ro=new ResizeObserver(()=>drawAll());ro.observe(document.body);
+let first='spectrum';try{first=localStorage.getItem('ms-tab')||first}catch(e){}
+const h0=location.hash.slice(1);if(TABS.some(t=>t[0]===h0))first=h0;
+pollStatus().then(()=>{show(first);setInterval(tick,DEMO?450:350);setInterval(pollStatus,2000);setInterval(()=>{if(tab==='survey')loadSurvey()},8000)});
+}
+</script>
+</body>
+</html>
